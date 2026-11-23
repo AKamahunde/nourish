@@ -1,5 +1,5 @@
 ﻿(() => {
-  const APP_VERSION = 46;
+  const APP_VERSION = 47;
   const MEAL_SLOTS = [
     { id: 'breakfast', label: 'Breakfast' },
     { id: 'lunch', label: 'Lunch' },
@@ -1236,7 +1236,7 @@
     const r = getRecipeById(recipeId);
     if (!r) return;
     if (r.category === 'breakfast') ui.pickerSlot = 'breakfast';
-    else if (r.category === 'juices') ui.pickerSlot = 'juice';
+    else if (r.category === 'juices' || r.category === 'teas') ui.pickerSlot = 'juice';
     else ui.pickerSlot = 'dinner';
 
     const renderPicker = () => {
@@ -1276,9 +1276,10 @@
 
     const sorted = [...data.RECIPES].sort((a, b) => {
       const score = (rec) => {
-        if (slotId === 'breakfast') return rec.category === 'breakfast' ? 0 : rec.category === 'juices' ? 1 : 2;
-        if (slotId === 'juice') return rec.category === 'juices' ? 0 : rec.category === 'salads' ? 1 : 2;
-        return rec.category === 'juices' ? 2 : 0;
+        const isDrink = rec.category === 'juices' || rec.category === 'teas';
+        if (slotId === 'breakfast') return rec.category === 'breakfast' ? 0 : isDrink ? 1 : 2;
+        if (slotId === 'juice') return isDrink ? 0 : rec.category === 'salads' ? 1 : 2;
+        return isDrink ? 2 : 0;
       };
       return score(a) - score(b);
     });
@@ -1303,13 +1304,14 @@
     { id: 'lunchdinner', label: 'Lunch / Dinner' },
     { id: 'salads', label: 'Salads' },
     { id: 'quick', label: '15-Min' },
-    { id: 'juices', label: 'Juices' }
+    { id: 'juices', label: 'Juices' },
+    { id: 'teas', label: 'Teas' }
   ];
 
   function getRandomCandidates() {
     let pool = data.RECIPES.filter((r) => {
       if (ui.randomFilter === 'any') return true;
-      if (ui.randomFilter === 'lunchdinner') return r.category !== 'breakfast' && r.category !== 'juices';
+      if (ui.randomFilter === 'lunchdinner') return r.category !== 'breakfast' && r.category !== 'juices' && r.category !== 'teas';
       return r.category === ui.randomFilter;
     });
     if ($('randomPantryOnly')?.checked && (appState.pantryHave || []).length > 0) {
@@ -1392,7 +1394,7 @@
       if (d) rec.dinner = [d];
     }
     if (!rec.juice.length) {
-      const j = pickOne(data.RECIPES.filter((r) => r.category === 'juices'));
+      const j = pickOne(data.RECIPES.filter((r) => r.category === 'juices' || r.category === 'teas'));
       if (j) rec.juice = [j];
     }
 
@@ -1521,7 +1523,7 @@
     $('randomAddTodayBtn').addEventListener('click', async () => {
       const r = getRecipeById(ui.randomRecipeId);
       if (!r) return;
-      const slot = r.category === 'breakfast' ? 'breakfast' : r.category === 'juices' ? 'juice' : 'dinner';
+      const slot = r.category === 'breakfast' ? 'breakfast' : (r.category === 'juices' || r.category === 'teas') ? 'juice' : 'dinner';
       const rec = getDayRecord(todayStr);
       if (!rec[slot].includes(r.id)) {
         rec[slot] = [...rec[slot], r.id];
@@ -1958,7 +1960,7 @@
       const breakfasts = shuffle(data.RECIPES.filter((r) => r.category === 'breakfast'));
       const lunches = shuffle(data.RECIPES.filter((r) => r.category === 'salads' || r.category === 'quick'));
       const dinners = shuffle(data.RECIPES.filter((r) => r.category === 'onepot' || r.category === 'slow'));
-      const drinks = shuffle(data.RECIPES.filter((r) => r.category === 'juices'));
+      const drinks = shuffle(data.RECIPES.filter((r) => r.category === 'juices' || r.category === 'teas'));
       const week = getWeekDates(ui.weekMonday);
       week.forEach(({ ymd }, idx) => {
         const rec = getDayRecord(ymd);

@@ -31,7 +31,11 @@
     },
     {
       "id": "juices",
-      "label": "Juices & Teas"
+      "label": "Juices"
+    },
+    {
+      "id": "teas",
+      "label": "Teas"
     }
   ],
   "CUISINES": [
@@ -306,11 +310,17 @@
       ],
       "steps": [
         {
-          "text": "Simmer rolled oats in 1 cup water (or half water, half milk) with cinnamon for 5 minutes until creamy.",
+          "text": "Measure 1/2 cup rolled oats into a small saucepan with 1 cup water (or half water, half cow/soya milk), 1/4 teaspoon ground cinnamon, and a tiny pinch of salt."
+        },
+        {
+          "text": "Bring to a gentle simmer over medium heat, then lower to medium-low and cook 5 minutes, stirring often so oats turn creamy without sticking to the bottom.",
           "timerMin": 5
         },
         {
-          "text": "Pour into a bowl and top with sliced bogoya banana, fresh pawpaw or mango cubes, and toasted simsim or groundnuts."
+          "text": "While oats simmer, slice ripe yellow bogoya banana into coins, cube chilled pawpaw or sweet mango, and lightly dry-toast simsim seeds if not already toasted."
+        },
+        {
+          "text": "Pour warm creamy oats into a wide breakfast bowl (loosen with a splash of warm milk if thick), arrange sliced banana and mango/pawpaw over top, and scatter toasted simsim and crushed groundnuts."
         }
       ],
       "ugandaTip": "Swap oats for roasted millet flour (obushera style) when you want a traditional gluten-free porridge."
@@ -470,11 +480,17 @@
       ],
       "steps": [
         {
-          "text": "Boil eggs for 7 minutes for jammy yolks (or pan-cook lightly in 1/2 teaspoon oil) while toasting whole-wheat bread.",
+          "text": "Bring a small pot of water to a gentle boil, carefully lower in farm eggs, and simmer 7 minutes for jammy golden yolks (or pan-cook gently in 1/2 teaspoon oil over medium-low heat for 3 minutes until whites set).",
           "timerMin": 7
         },
         {
-          "text": "Serve warm toast and eggs alongside quick diced tomato-onion kachumbari and sliced avocado."
+          "text": "While eggs cook, dice firm ripe tomatoes, slice red onion paper-thin (rinsing briefly in cold salted water to soften sharpness), and toss with fresh lime juice and chopped coriander for quick kachumbari."
+        },
+        {
+          "text": "Toast 2 slices of whole-wheat bread until golden and crisp, and slice half a ripe avocado into neat wedges seasoned with a pinch of salt and black pepper."
+        },
+        {
+          "text": "Peel and halve the warm eggs (or slide pan-cooked eggs onto the plate) beside crisp toast, fresh kachumbari, and avocado, serving immediately with hot tea."
         }
       ],
       "ugandaTip": "Skip margarine and spread ripe avocado on the warm toast instead for clean heart-healthy fat."
@@ -546,10 +562,16 @@
       ],
       "steps": [
         {
-          "text": "Toast whole-wheat bread slices until golden and crisp."
+          "text": "Toast 2 slices of whole-wheat (brown) bread until deep golden and crisp on both sides so the toast stays firm under the toppings."
         },
         {
-          "text": "Spread natural peanut butter evenly, layer sliced bogoya banana on top, and finish with chia seeds and a light dusting of cinnamon."
+          "text": "Give natural unsweetened peanut butter a quick stir if oil has separated, then spread 1 tablespoon evenly across each warm slice right out of the toaster so it melts slightly."
+        },
+        {
+          "text": "Slice 1 ripe sweet yellow banana (bogoya) into thin overlapping coins and arrange neatly across the peanut butter."
+        },
+        {
+          "text": "Sprinkle 1 teaspoon chia seeds and a light dusting of ground cinnamon (plus a tiny pinch of sea salt to boost sweetness) across the top and enjoy right away."
         }
       ],
       "ugandaTip": "Check the label or buy freshly ground roasted g-nut butter from the market so there is no added sugar or palm oil."
@@ -630,11 +652,18 @@
       ],
       "steps": [
         {
-          "text": "Blend rolled oats, ripe banana, eggs, milk, and cinnamon for 30 seconds until smooth; let batter rest 2 minutes."
+          "text": "Place 1/2 cup rolled oats, 1 ripe spotted bogoya banana, 2 farm eggs, 3 tablespoons cow or soya milk, 1/2 teaspoon cinnamon, and a tiny pinch of salt in a blender; blend 30 seconds until smooth."
         },
         {
-          "text": "Spoon small pancakes onto a lightly brushed non-stick pan over medium-low heat for 2 minutes per side (4 minutes total) until golden. Top with plain yogurt and fruit.",
-          "timerMin": 4
+          "text": "Let the batter rest undisturbed for 2 to 3 minutes so the ground oats hydrate and thicken slightly into a scoopable pancake batter."
+        },
+        {
+          "text": "Heat a non-stick skillet over medium-low heat and brush very lightly with 1/2 teaspoon oil. Spoon small 8 cm rounds into the pan and cook 2 minutes until tiny bubbles appear and edges look dry.",
+          "timerMin": 2
+        },
+        {
+          "text": "Flip gently and cook 1.5 to 2 minutes more until golden-brown and cooked through; stack warm and top with chilled plain yogurt and fresh fruit slices.",
+          "timerMin": 2
         }
       ],
       "ugandaTip": "Riper spotty bogoya bananas make the pancakes naturally sweeter without honey or syrup."
@@ -707,11 +736,17 @@
       ],
       "steps": [
         {
-          "text": "Steam or boil sweet potato halves for 15 minutes until fork-tender, boiling the eggs alongside for 8 minutes.",
+          "text": "Scrub yellow or orange sweet potatoes well, cut into uniform halves or thick wedges so they cook evenly, and place in a steamer basket or pot with 2 cm lightly salted water."
+        },
+        {
+          "text": "Cover and steam or boil over medium heat for 15 to 18 minutes until a knife slides easily into the thickest piece. In a separate small pot, boil farm eggs for 8 minutes, then plunge into cold water to peel cleanly.",
           "timerMin": 15
         },
         {
-          "text": "Plate warm sweet potatoes with halved eggs, sliced avocado, and fresh tomato-lime kachumbari."
+          "text": "While potatoes steam, dice ripe tomatoes and finely slice soaked red onion, tossing with fresh lime juice, pinch of salt, and chopped coriander; fan half a ripe avocado into slices."
+        },
+        {
+          "text": "Drain warm sweet potatoes, peel and halve the boiled eggs, and arrange everything on a plate with cracked black pepper over the eggs and fresh kachumbari on the side."
         }
       ],
       "ugandaTip": "Steam extra sweet potatoes the night before — they are great lightly warmed or even at room temperature."
@@ -774,11 +809,17 @@
       ],
       "steps": [
         {
-          "text": "Whisk plain yogurt with a tiny pinch of grated garlic, lemon, and salt; spread onto a shallow plate."
+          "text": "Spoon 3/4 cup thick plain unsweetened yogurt into a bowl and whisk with 1/4 teaspoon finely grated garlic, a small squeeze of lemon juice, and a pinch of salt; spread in swirls across a shallow warm serving plate."
         },
         {
-          "text": "Poach or soft-boil eggs for 5 minutes and nestle onto the yogurt, finishing with 1 teaspoon warm paprika-infused olive oil and fresh herbs.",
+          "text": "Bring a wide shallow saucepan of water with 1 teaspoon vinegar to a gentle bare simmer (tiny bubbles, never a rolling boil). Crack eggs into small cups, slide gently into the water, and poach 4 to 5 minutes until whites are firm and yolks remain runny.",
           "timerMin": 5
+        },
+        {
+          "text": "While eggs poach, gently warm 1 teaspoon olive oil in a tiny pan over low heat for 30 seconds with 1/2 teaspoon paprika and a pinch of chili flakes until fragrant and ruby-red (do not burn the paprika)."
+        },
+        {
+          "text": "Lift poached eggs out with a slotted spoon, blot excess water briefly on paper towel, nestle onto the garlic yogurt, drizzle warm paprika oil over top, and finish with chopped fresh mint or coriander."
         }
       ],
       "ugandaTip": "Serve with a slice of toasted whole-grain bread or warm steamed matooke to scoop up the yogurt sauce."
@@ -1872,7 +1913,7 @@
       "id": "hibiscus-sobolo",
       "title": "Zero-Sugar Hibiscus Sobolo & Ginger",
       "subtitle": "Ruby hibiscus tea infused with pineapple peels, fresh ginger, and cloves",
-      "category": "juices",
+      "category": "teas",
       "image": "./images/hibiscus-sobolo.jpg",
       "prepMinutes": 10,
       "cookMinutes": 25,
@@ -2109,10 +2150,16 @@
       ],
       "steps": [
         {
-          "text": "Blend washed tender dodo leaves, cucumber, pineapple, ginger, and 1 cup cold water on high until silky."
+          "text": "Wash young tender dodo (or baby spinach) leaves thoroughly, scrub and chop fresh cucumber (keep peel on for minerals), cube sweet pineapple, and peel a small thumb of fresh ginger."
         },
         {
-          "text": "Pour straight for high fiber or strain lightly through a sieve, then stir in fresh lime juice and serve over ice."
+          "text": "Place juicy pineapple cubes and 1 cup ice-cold water at the bottom of the blender first so blades catch smoothly, then pack in cucumber, tender greens, and sliced ginger."
+        },
+        {
+          "text": "Blend on high speed for 45 to 60 seconds until vibrant emerald-green and completely silky with no leafy specks."
+        },
+        {
+          "text": "Pour straight into chilled glasses for maximum gut-friendly fiber (or strain lightly through a fine sieve), stir in freshly squeezed lime juice right before drinking, and serve over ice."
         }
       ],
       "ugandaTip": "Use only young tender dodo leaves (or baby spinach) so the juice tastes fresh and bright.",
@@ -2293,11 +2340,18 @@
       ],
       "steps": [
         {
-          "text": "Toss chicken and chopped vegetables on a baking tray with 1 tablespoon oil, minced garlic, lemon juice, rosemary, salt, and pepper."
+          "text": "Preheat oven to 200°C / 400°F. Cut zucchini into thick half-moons, bell peppers into chunky squares, and red onion into wedges so vegetables roast sweet without burning."
         },
         {
-          "text": "Roast at 200°C / 400°F for 35 minutes, turning vegetables halfway, until chicken is golden and cooked through.",
-          "timerMin": 35
+          "text": "Pat skinless chicken thighs or drumsticks dry and toss on a wide roasting tray with the vegetables, 1 tablespoon olive oil, 3 minced garlic cloves, juice of 1 lemon, 1 teaspoon dried rosemary, 1 teaspoon salt, and cracked black pepper."
+        },
+        {
+          "text": "Arrange chicken pieces on top in a single uncrowded layer and roast for 20 minutes until beginning to brown; turn vegetables once so they caramelize evenly.",
+          "timerMin": 20
+        },
+        {
+          "text": "Roast 15 minutes more until chicken is golden-brown and juices run clear when pierced at the thickest part, and vegetables are tender-charred at the edges. Rest 5 minutes before serving.",
+          "timerMin": 15
         }
       ],
       "ugandaTip": "No oven? Brown the chicken first in a covered heavy pot, then add the vegetables for the last 12 minutes."
@@ -2754,11 +2808,17 @@
       ],
       "steps": [
         {
-          "text": "Toast whole-wheat bread until crisp while soft-boiling or poaching eggs for 5 minutes.",
+          "text": "Bring a shallow pan of water with a splash of vinegar to a gentle simmer and poach (or soft-boil) 2 farm eggs for 5 minutes until whites are set and yolks stay golden and runny.",
           "timerMin": 5
         },
         {
-          "text": "Mash avocado with a squeeze of lime and pinch of salt; spread over warm toast and top with sliced tomato, eggs, and black pepper."
+          "text": "Meanwhile, toast 2 slices of whole-wheat bread until crisp and golden; halve ripe cherry or firm tomatoes and season lightly with a pinch of salt."
+        },
+        {
+          "text": "Scoop half a ripe avocado into a bowl and mash roughly with a fork alongside juice of 1/2 lime, a pinch of sea salt, and cracked black pepper so it stays slightly chunky."
+        },
+        {
+          "text": "Spread smashed avocado generously over warm toast, layer sliced tomatoes and warm drained eggs on top, and finish with extra black pepper and optional chili flakes."
         }
       ],
       "ugandaTip": "No whole-grain bread on hand? Use grilled sweet potato slabs instead of bread for a naturally gluten-free base."
@@ -2827,10 +2887,16 @@
       ],
       "steps": [
         {
-          "text": "Blend frozen banana slices, mango, washed greens, and 1/3 cup cold water or yogurt until thick and spoonable."
+          "text": "Slice ripe sweet mango and grab frozen ripe banana coins (frozen fruit is key for a thick, ice-cream-like spoonable bowl), and rinse a generous handful of baby spinach or young dodo leaves."
         },
         {
-          "text": "Pour into a chilled bowl and finish with toasted simsim seeds and fresh fruit slices."
+          "text": "Place 1/3 cup cold water or plain yogurt at the bottom of the blender first, add washed greens, and blend 15 seconds until greens are completely pulverized."
+        },
+        {
+          "text": "Add frozen banana slices and sweet mango cubes; blend on medium-high (stopping to scrape down sides once) until thick, velvety, and bright tropical green."
+        },
+        {
+          "text": "Spoon into a chilled shallow bowl and finish neatly with toasted simsim or chia seeds and extra fresh fruit slices right before eating."
         }
       ],
       "ugandaTip": "Peel and freeze ripe bogoya bananas in a zip bag so your morning smoothie bowl turns out thick like sorbet."
@@ -2898,11 +2964,17 @@
       ],
       "steps": [
         {
-          "text": "Whisk millet flour into 1/2 cup cold water until lump-free, then pour into 2 cups simmering water while stirring."
+          "text": "Bring 2 cups water to a gentle simmer in a medium saucepan over medium heat. In a separate bowl, whisk roasted millet flour (kalo) smoothly into 1/2 cup cold water until completely lump-free."
         },
         {
-          "text": "Cook over medium-low heat for 8 minutes until velvety, stir in cinnamon and groundnut paste, and top with sliced banana.",
+          "text": "Pour the cold millet slurry slowly into the simmering water while whisking continuously so no lumps form."
+        },
+        {
+          "text": "Lower heat to medium-low and cook gently for 8 minutes, stirring regularly until the porridge turns glossy, thick, and velvety with no raw flour taste.",
           "timerMin": 8
+        },
+        {
+          "text": "Take off heat and stir in 1 tablespoon natural groundnut paste, 1/4 teaspoon cinnamon, and a pinch of grated ginger until creamy; ladle into warm bowls and top with sliced sweet yellow banana."
         }
       ],
       "ugandaTip": "Use fermented obushera flour for extra gut-friendly probiotics."
@@ -3160,11 +3232,17 @@
       ],
       "steps": [
         {
-          "text": "Saute onion and micro-diced sweet potato in 1 teaspoon oil for 4 minutes.",
+          "text": "Peel sweet potato and cut into small 1 cm micro-dice (small cubes cook tender in under 10 minutes without pre-boiling); finely dice red onion and rinse pre-cooked red beans."
+        },
+        {
+          "text": "Heat 1 teaspoon oil in a wide skillet over medium-high heat; saute diced red onion and micro-diced sweet potato with a pinch of salt for 4 minutes until edges start browning.",
           "timerMin": 4
         },
         {
-          "text": "Stir in pilau spices for 30 seconds, then add beans and 1/2 cup water; cover and simmer 6 minutes until tender. Scatter fresh chopped coriander on top.",
+          "text": "Stir in 1/2 teaspoon ground cumin, 1/4 teaspoon cinnamon, 2 crushed cardamom pods (or pinch ground), and 1 minced garlic clove for 30 seconds until richly spiced and fragrant."
+        },
+        {
+          "text": "Add pre-cooked red beans and 1/2 cup water, cover with a lid, and simmer on medium-low heat for 6 minutes until sweet potato cubes are fork-tender and liquid reduces to a glossy glaze; scatter fresh chopped coriander and squeeze lime over top.",
           "timerMin": 6
         }
       ],
@@ -3526,11 +3604,18 @@
       ],
       "steps": [
         {
-          "text": "Toss chicken, pumpkin wedges, sweet potato, and onion with garlic, rosemary, paprika, salt, and 1 tablespoon oil on a tray."
+          "text": "Preheat oven to 200°C / 400°F. Peel and cut orange pumpkin (ensujju) and sweet potatoes into chunky 3 cm wedges and slice red onion into thick petals."
         },
         {
-          "text": "Roast at 200°C / 400°F for 40 minutes until chicken reaches juicy perfection and roots caramelize at the edges.",
-          "timerMin": 40
+          "text": "Pat skinless chicken drumsticks dry; toss chicken and root wedges in a wide roasting tray with 1 tablespoon oil, 4 crushed garlic cloves, 1 teaspoon rosemary or thyme, 1 teaspoon paprika, 1 teaspoon salt, and black pepper."
+        },
+        {
+          "text": "Spread in a single uncrowded layer and roast 25 minutes, then flip drumsticks and toss the pumpkin and sweet potato wedges so both sides caramelize.",
+          "timerMin": 25
+        },
+        {
+          "text": "Roast 15 minutes more until chicken is golden and cooked through and root wedges are fork-tender with crisp sweet edges; rest 5 minutes and serve with fresh kachumbari.",
+          "timerMin": 15
         }
       ],
       "ugandaTip": "Roast two trays on Sunday so weekday lunches are just heat-and-eat."
@@ -3703,10 +3788,16 @@
       ],
       "steps": [
         {
-          "text": "Blend mango, pawpaw, fresh turmeric, ginger, lemon juice, and 1.5 cups chilled water until velvety smooth."
+          "text": "Peel and cube chilled ripe sweet mango and ripe orange pawpaw (discarding black seeds); peel and thinly slice fresh turmeric root (or measure 1/2 teaspoon ground) and fresh ginger."
         },
         {
-          "text": "Add a tiny pinch of black pepper (helps turmeric absorb) and pour straight into chilled glasses."
+          "text": "Combine mango, pawpaw, turmeric, ginger, and 1.5 cups chilled filtered water in your blender."
+        },
+        {
+          "text": "Blend on high speed for 45 seconds until glowing golden-orange and completely velvety."
+        },
+        {
+          "text": "Stir in freshly squeezed lemon juice plus a tiny pinch of freshly cracked black pepper (helps your body absorb turmeric curcumin) and pour straight into chilled glasses."
         }
       ],
       "ugandaTip": "If fresh turmeric root is out of season, 1/2 teaspoon ground turmeric works cleanly."
@@ -3766,10 +3857,16 @@
       ],
       "steps": [
         {
-          "text": "Pulse watermelon chunks, mint leaves, and lime juice in a blender for 20 seconds until liquid."
+          "text": "Chill ripe red watermelon well, then cut into seed-flicked chunks; rinse a generous handful of fresh garden mint leaves and halve 1 fresh lime."
         },
         {
-          "text": "Pour through a coarse strainer over ice cubes with a tiny pinch of sea salt if drinking after exercise."
+          "text": "Add watermelon chunks, fresh mint leaves, and freshly squeezed lime juice to a blender (no water needed — watermelon is over 90% natural juice)."
+        },
+        {
+          "text": "Pulse gently for 15 to 20 seconds until liquid and bright ruby-pink without pulverizing any stray seeds."
+        },
+        {
+          "text": "Pour through a coarse strainer over ice cubes, adding a tiny pinch of sea salt if drinking after exercise to replenish electrolytes, and garnish with a fresh mint sprig."
         }
       ],
       "ugandaTip": "No water needed — watermelon is already over 90% natural hydrating water."
@@ -3779,7 +3876,7 @@
       "title": "Chilled Pineapple, Ginger & Lemongrass (Kisubi) Brew",
       "subtitle": "Aromatic Ugandan lemongrass steeped with fresh pineapple peels and spicy ginger",
       "cuisine": "Ugandan",
-      "category": "juices",
+      "category": "teas",
       "image": "./images/pineapple-ginger-lemongrass-tea.jpg",
       "prepMinutes": 8,
       "cookMinutes": 15,
@@ -3838,11 +3935,17 @@
       ],
       "steps": [
         {
-          "text": "Simmer bruised lemongrass, sliced ginger, and clean pineapple peels in 2 liters of water for 15 minutes.",
+          "text": "Scrub a ripe Ugandan pineapple thoroughly under running water before peeling so the aromatic peels are clean; reserve peels for brewing and cube the sweet flesh separately. Bruise fresh lemongrass (kisubi) stalks with the back of a knife."
+        },
+        {
+          "text": "Place bruised lemongrass, thinly sliced fresh ginger root, and clean pineapple peels in a large pot with 2 liters water; bring to a boil, then cover and simmer gently for 15 minutes until deeply fragrant.",
           "timerMin": 15
         },
         {
-          "text": "Strain into a pitcher, stir in blended pineapple flesh and fresh lemon juice, and chill completely before serving."
+          "text": "While the tea simmers, blend the reserved pineapple flesh with 1/2 cup cold water until smooth, then pass through a fine mesh strainer to extract pure golden pineapple juice."
+        },
+        {
+          "text": "Strain the hot spiced lemongrass-ginger brew into a large pitcher, cool slightly, stir in the fresh pineapple juice and freshly squeezed lemon juice, and refrigerate thoroughly before serving over ice."
         }
       ],
       "ugandaTip": "Serve hot as an evening digestive tea or ice-cold during the afternoon."
@@ -3920,10 +4023,17 @@
       ],
       "steps": [
         {
-          "text": "Stir chia seeds, cinnamon, and a tiny pinch of cardamom into chilled plain yogurt and let sit 5 minutes so chia begins to gel."
+          "text": "Spoon 1 cup chilled plain unsweetened yogurt into a breakfast bowl and stir in 1 tablespoon chia seeds, 1/4 teaspoon ground cinnamon, and a tiny pinch of cardamom until evenly distributed."
         },
         {
-          "text": "Top with diced sweet mango (or pawpaw) and toasted simsim or groundnuts for crunch."
+          "text": "Let the yogurt sit for 5 minutes (giving it one more quick stir) so the chia seeds begin to hydrate and lightly thicken the bowl without clumping.",
+          "timerMin": 5
+        },
+        {
+          "text": "Meanwhile, dice chilled ripe sweet mango (or pawpaw) into neat bite-sized cubes and measure out toasted simsim seeds or crushed roasted groundnuts."
+        },
+        {
+          "text": "Pile fresh mango cubes over the spiced chia yogurt, scatter toasted simsim or groundnuts on top for crunch, and serve chilled."
         }
       ],
       "ugandaTip": "Always pick plain unsweetened yogurt — ripe Ugandan mango gives all the sweetness you need."
@@ -4001,10 +4111,17 @@
       ],
       "steps": [
         {
-          "text": "Stir chia seeds into plain yogurt thinned with 3 tablespoons milk or water, plus cinnamon. Rest 5 minutes, stir again so no clumps form, then chill overnight (or 30 minutes)."
+          "text": "Combine 2 tablespoons chia seeds, 3/4 cup plain unsweetened yogurt, 3 tablespoons cow/soya milk or cold water, and 1/4 teaspoon cinnamon in a clean jar or bowl, whisking well with a fork."
         },
         {
-          "text": "Top with sliced banana, fresh passion fruit pulp, and torn mint leaves before eating."
+          "text": "Let sit 5 minutes, then stir thoroughly a second time (this key step prevents chia seeds from settling into a clump at the bottom)."
+        },
+        {
+          "text": "Cover and refrigerate overnight (or at least 30 minutes) until thick, spoonable, and pudding-like.",
+          "timerMin": 30
+        },
+        {
+          "text": "Just before eating, top with sliced sweet banana, scooped fresh passion fruit pulp, and torn garden mint leaves."
         }
       ],
       "ugandaTip": "Make 3 jars on Sunday night for grab-and-go weekday breakfasts."
@@ -4091,10 +4208,16 @@
       ],
       "steps": [
         {
-          "text": "Toss rinsed black beans with ground cumin, smoked or sweet paprika, garlic pinch, lime juice, and 1 teaspoon oil so beans absorb the spices."
+          "text": "Rinse cooked black beans under cool water and drain very well so the salad is crisp rather than watery; soak thinly sliced red onion in cold salted water for 5 minutes, then drain."
         },
         {
-          "text": "Fold in diced tomatoes, soaked red onion, chopped coriander, and avocado cubes just before serving."
+          "text": "Place drained black beans in a mixing bowl with 1/2 teaspoon ground cumin, 1/2 teaspoon paprika, a tiny pinch of grated garlic, juice of 1 fresh lime, 1 teaspoon olive oil, and 1/2 teaspoon salt; toss well and let sit 3 minutes so the beans absorb the spices."
+        },
+        {
+          "text": "Dice firm ripe tomatoes, cube ripe sweet mango (optional tropical note), chop fresh coriander leaves, and cube half a ripe avocado."
+        },
+        {
+          "text": "Fold tomatoes, drained red onion, coriander, mango, and avocado gently into the spiced black beans right before serving so avocado stays neat and bright."
         }
       ],
       "ugandaTip": "Black beans pair naturally with cumin, garlic, lime, and coriander — skip heavy sauces completely."
@@ -4558,11 +4681,18 @@
       ],
       "steps": [
         {
-          "text": "Pat washed Irish potato wedges dry with a clean cloth (dry skins crisp up best) and toss with 1 tablespoon oil, paprika, garlic, rosemary, and salt."
+          "text": "Preheat oven to 210°C / 410°F (or air-fryer to 200°C / 400°F). Scrub medium Irish potatoes well (keep skins on for fiber and crunch), cut into even 8-piece wedges, and pat completely dry with a clean kitchen towel."
         },
         {
-          "text": "Spread in a single layer on a baking tray and bake at 210°C / 410°F (or air-fry at 200°C / 400°F) for 28 minutes, flipping halfway, until golden and crisp.",
-          "timerMin": 28
+          "text": "Toss dry wedges in a large bowl with 1 tablespoon oil, 1 teaspoon smoked or sweet paprika, 2 minced garlic cloves, 1/2 teaspoon dried rosemary or thyme, 3/4 teaspoon salt, and cracked black pepper."
+        },
+        {
+          "text": "Spread wedges cut-side down in a single uncrowded layer on a lined baking tray (crowding makes wedges steam instead of crisp) and bake 15 minutes.",
+          "timerMin": 15
+        },
+        {
+          "text": "Flip every wedge cleanly and bake 12 to 13 minutes more until deep golden, blistered, and crisp outside and fluffy inside; serve hot with plain yogurt-mint dip.",
+          "timerMin": 13
         }
       ],
       "ugandaTip": "Dip in plain yogurt mixed with lemon, garlic, and chopped coriander instead of sugary ketchup."
@@ -5189,10 +5319,17 @@
       ],
       "steps": [
         {
-          "text": "Combine cooled rice, chickpeas, diced cucumber, tomatoes, and chopped herbs in a wide bowl."
+          "text": "Fluff cooled cooked basmati or brown rice with a fork in a wide salad bowl so grains stay separate; rinse and drain cooked chickpeas (or black beans) thoroughly."
         },
         {
-          "text": "Whisk lemon juice, olive oil, cumin pinch, salt, and black pepper; toss thoroughly and chill 10 minutes before serving."
+          "text": "Dice crisp cucumber and firm ripe tomatoes into small even cubes (matching the size of chickpeas) and finely chop generous fresh coriander/parsley and mint leaves."
+        },
+        {
+          "text": "In a small cup, whisk juice of 1 fresh lemon, 1 tablespoon olive oil, 1/4 teaspoon ground cumin, 1/2 teaspoon salt, and freshly cracked black pepper until glossy."
+        },
+        {
+          "text": "Pour the lemon-herb dressing over the rice, chickpeas, cucumber, tomatoes, and herbs; toss thoroughly and chill 10 minutes before serving so the rice absorbs every bright flavor.",
+          "timerMin": 10
         }
       ],
       "ugandaTip": "Perfect way to turn leftover boiled rice into a fresh, energizing next-day lunch."
@@ -5270,11 +5407,17 @@
       ],
       "steps": [
         {
-          "text": "Toss cauliflower florets with 1 teaspoon oil, cumin, paprika, and salt; roast at 200°C / 400°F (or pan-sear covered) for 16 minutes until golden at the edges.",
+          "text": "Preheat oven to 200°C / 400°F. Cut fresh cauliflower into uniform bite-sized florets so they roast evenly, and rinse and drain pre-boiled black beans."
+        },
+        {
+          "text": "Toss cauliflower florets with 1 teaspoon olive oil, 1/2 teaspoon ground cumin, 1/2 teaspoon paprika, 1/2 teaspoon salt, and black pepper; spread on a lined tray and roast 16 to 18 minutes (or pan-sear covered 10 minutes then uncovered 4 minutes) until golden and nutty at the edges.",
           "timerMin": 16
         },
         {
-          "text": "Toss warm cauliflower with black beans, diced tomatoes, herbs, fresh lemon juice, and toasted simsim seeds."
+          "text": "While cauliflower roasts, dice ripe tomatoes, chop fresh parsley or coriander, and dry-toast white simsim seeds in a small pan for 2 minutes until fragrant."
+        },
+        {
+          "text": "Combine warm golden cauliflower, black beans, diced tomatoes, and chopped herbs in a bowl; drizzle with fresh lemon juice and 1 teaspoon olive oil, toss gently, and scatter toasted simsim on top."
         }
       ],
       "ugandaTip": "Works just as well in a wide covered frying pan if you prefer not to turn on an oven."
@@ -5352,11 +5495,17 @@
       ],
       "steps": [
         {
-          "text": "Saute diced zucchini, carrot, garlic, tomatoes, oregano, black beans, and rice in 1 teaspoon oil for 5 minutes.",
+          "text": "Preheat oven to 200°C / 400°F. Halve large red or yellow bell peppers lengthwise through the stem, scoop out white seeds and ribs, and arrange cut-side up in a snug baking dish with 2 tablespoons water at the bottom."
+        },
+        {
+          "text": "Heat 1 teaspoon olive oil in a skillet over medium-high heat; saute finely diced zucchini, grated carrot, and 2 minced garlic cloves for 3 minutes until slightly softened."
+        },
+        {
+          "text": "Stir in diced tomatoes, 1 teaspoon dried oregano, pre-boiled black beans, cooked rice, 1/2 teaspoon salt, and black pepper; cook 2 minutes until well combined and lightly saucy.",
           "timerMin": 5
         },
         {
-          "text": "Spoon filling into halved bell peppers, place in a baking dish at 200°C / 400°F (or covered pot with 2 tbsp water), and cook 22 minutes until peppers are tender.",
+          "text": "Pack the warm filling generously into the halved bell peppers, cover the dish loosely with foil (or cook in a covered heavy pot over medium-low heat), and bake 20 to 22 minutes until peppers are fork-tender and edges lightly caramelize.",
           "timerMin": 22
         }
       ],
@@ -5605,11 +5754,17 @@
       ],
       "steps": [
         {
-          "text": "Saute sliced bell peppers and zucchini in 1 tablespoon olive oil over medium-high heat for 5 minutes until lightly seared.",
+          "text": "Slice young zucchini (courgettes) into thick half-moons and red and green bell peppers into bite-sized strips; mince 3 garlic cloves and rinse pre-boiled white or black beans."
+        },
+        {
+          "text": "Heat 1 tablespoon olive oil in a wide skillet over medium-high heat; sear bell peppers and zucchini in an even layer for 5 minutes, tossing occasionally, until lightly golden at the edges.",
           "timerMin": 5
         },
         {
-          "text": "Add garlic, oregano, diced tomatoes, and beans; simmer 4 minutes until saucy and fragrant.",
+          "text": "Lower heat to medium; stir in minced garlic, 1 teaspoon dried oregano or thyme, 1/2 teaspoon salt, and cracked black pepper for 30 seconds until fragrant."
+        },
+        {
+          "text": "Add diced ripe tomatoes and rinsed beans with 2 tablespoons water; simmer gently uncovered for 4 minutes until tomatoes soften into a light, glossy Italian skillet sauce. Serve hot with a squeeze of lemon.",
           "timerMin": 4
         }
       ],
@@ -5697,12 +5852,18 @@
       ],
       "steps": [
         {
-          "text": "Toss chicken, carrots, and cauliflower with garlic, herbs, salt, and 1 tablespoon oil; roast at 200°C / 400°F for 15 minutes.",
+          "text": "Preheat oven to 200°C / 400°F. Cut skinless chicken breast or thighs into thick strips, slice carrots into coins, and break cauliflower and broccoli into uniform florets (keeping broccoli separate so it does not burn)."
+        },
+        {
+          "text": "Toss chicken, carrots, and cauliflower on a wide roasting tray with 1 tablespoon olive oil, 3 minced garlic cloves, 1 teaspoon dried oregano/thyme, 1 teaspoon salt, and black pepper; roast 15 minutes.",
           "timerMin": 15
         },
         {
-          "text": "Add broccoli florets to the tray and roast 12 more minutes so broccoli turns crisp-tender without burning. Finish with lemon juice.",
+          "text": "Toss broccoli florets with 1/2 teaspoon oil and a pinch of salt, add them onto the hot tray, turn the chicken pieces once, and roast 12 more minutes until chicken is cooked through and broccoli is crisp-tender with charred tips.",
           "timerMin": 12
+        },
+        {
+          "text": "Take the tray out of the oven, squeeze fresh lemon juice over everything to brighten the roasted herbs, and serve warm."
         }
       ],
       "ugandaTip": "Adding broccoli halfway keeps it vibrant green instead of overcooked."
@@ -6140,10 +6301,16 @@
       ],
       "steps": [
         {
-          "text": "Combine shredded cabbage, zucchini ribbons, carrot matchsticks, and thin bell pepper strips in a large bowl."
+          "text": "Finely shred green and purple cabbage, shave young fresh zucchini into thin ribbons with a peeler, julienne carrots into matchsticks, and thinly slice red bell pepper."
         },
         {
-          "text": "Whisk fresh lime juice, grated ginger, light soy sauce, and 1 teaspoon oil; toss thoroughly and scatter toasted simsim."
+          "text": "In a small jar, whisk 1.5 tablespoons light soy sauce, juice of 1 fresh lime, 1 teaspoon grated fresh ginger, 1 teaspoon oil, and a tiny pinch of chili flakes until emulsified."
+        },
+        {
+          "text": "Combine all crunchy shredded vegetables in a large mixing bowl and dry-toast simsim seeds in a small pan for 2 minutes if not already toasted."
+        },
+        {
+          "text": "Pour the ginger-lime soy dressing over the vegetables right before serving, toss thoroughly so every ribbon glistens, and scatter toasted simsim and crushed groundnuts on top."
         }
       ],
       "ugandaTip": "Use a vegetable peeler to shave raw zucchini into delicate noodle ribbons."
@@ -6230,11 +6397,17 @@
       ],
       "steps": [
         {
-          "text": "Sear cauliflower florets and bell pepper in 1 teaspoon oil for 5 minutes with a 2-tablespoon splash of water.",
+          "text": "Break fresh cauliflower and broccoli into small even florets so they cook quickly, slice red bell pepper into strips, and whisk 1.5 tablespoons light soy sauce, juice of 1/2 lime, and 1 tablespoon water in a small cup."
+        },
+        {
+          "text": "Heat 1 teaspoon oil in a wide skillet over medium-high heat; add cauliflower florets and red bell pepper with 2 tablespoons water, cover for 4 to 5 minutes to steam-sear until cauliflower starts turning tender.",
           "timerMin": 5
         },
         {
-          "text": "Add broccoli, ginger, garlic, and soy-lime glaze; toss 4 minutes over high heat until bright and lightly coated. Finish with toasted simsim.",
+          "text": "Uncover, add broccoli florets, 1 tablespoon grated fresh ginger, and 2 minced garlic cloves, and stir-fry briskly over high heat for 2 minutes until broccoli turns bright emerald-green."
+        },
+        {
+          "text": "Pour in the soy-lime glaze and toss 2 more minutes until liquid reduces to a light savory shine coating every floret; transfer to a bowl and scatter toasted simsim seeds.",
           "timerMin": 4
         }
       ],
@@ -6422,11 +6595,17 @@
       ],
       "steps": [
         {
-          "text": "Brown mince with onion, garlic, paprika, and thyme in a dry pot for 5 minutes.",
+          "text": "Dice onion, mince 3 garlic cloves, peel and cut Irish potatoes into small 1.5 cm cubes (small cubes cook quickly in one pot), and slice carrots into thin rounds."
+        },
+        {
+          "text": "Brown lean beef mince in a dry heavy pot over medium-high heat for 5 minutes, breaking up lumps with a wooden spoon until crumbly and browned; drain any excess surface fat.",
           "timerMin": 5
         },
         {
-          "text": "Add diced Irish potatoes, carrots, tomatoes, and 1.5 cups water; cover and simmer 15 minutes until potatoes are fork-tender.",
+          "text": "Stir in diced onion, minced garlic, 1 teaspoon paprika, 1/2 teaspoon dried thyme, 1 teaspoon salt, black pepper, and diced ripe tomatoes; cook 3 minutes until tomatoes soften."
+        },
+        {
+          "text": "Fold in diced Irish potatoes, carrot rounds, and 1.5 cups hot water; cover and simmer on medium-low heat for 15 minutes until potatoes are fork-tender, adding green peas/beans for the final 4 minutes.",
           "timerMin": 15
         }
       ],
@@ -6591,11 +6770,17 @@
       ],
       "steps": [
         {
-          "text": "Boil pasta 9 minutes until al dente, drain, and rinse briefly under cold water to cool.",
+          "text": "Boil penne or fusilli pasta in generously salted water for 9 minutes until al dente, drain well, and rinse briefly under cold tap water so it cools cleanly without sticking.",
           "timerMin": 9
         },
         {
-          "text": "Toss cooled pasta with diced chicken, cucumber, tomatoes, red onion, coriander, lemon juice, oregano, and olive oil."
+          "text": "While pasta cooks, dice grilled or leftover cooked chicken breast, chunk crisp cucumber and ripe tomatoes, thinly slice soaked red onion, and chop fresh coriander or parsley."
+        },
+        {
+          "text": "Whisk juice of 1 fresh lemon, 1 tablespoon extra-virgin olive oil, 1/2 teaspoon dried oregano, 1/2 teaspoon salt, and cracked black pepper in the bottom of a large salad bowl."
+        },
+        {
+          "text": "Add cooled drained pasta, chicken, cucumber, tomatoes, red onion, and herbs directly into the bowl; toss thoroughly and chill 10 minutes before serving."
         }
       ],
       "ugandaTip": "Keeps cleanly in the fridge for 2 days — great ready-made lunch box."
@@ -6664,11 +6849,18 @@
       ],
       "steps": [
         {
-          "text": "Boil cubed Irish potatoes in lightly salted water for 12 minutes until just tender; drain and let cool 5 minutes.",
+          "text": "Peel and cut firm Irish potatoes into uniform 2 cm cubes; place in a pot of cold salted water, bring to a boil, and simmer gently for 12 minutes until fork-tender (avoid overboiling so cubes hold their shape).",
           "timerMin": 12
         },
         {
-          "text": "Whisk plain yogurt, lemon juice, tiny garlic pinch, black pepper, and salt; fold gently over warm potatoes with spring onions and coriander."
+          "text": "Drain boiled potatoes thoroughly in a colander and let them steam dry and cool for 5 to 8 minutes (warm-not-hot potatoes absorb dressing best without melting the yogurt).",
+          "timerMin": 5
+        },
+        {
+          "text": "Whisk 3/4 cup plain unsweetened yogurt with juice of 1/2 lemon, 1/4 teaspoon grated garlic, 1/2 teaspoon salt, and plenty of cracked black pepper in a wide bowl."
+        },
+        {
+          "text": "Fold the slightly warm potatoes, finely sliced spring onions, and chopped fresh coriander gently into the yogurt dressing; chill 15 minutes before serving."
         }
       ],
       "ugandaTip": "Add 2 chopped boiled eggs for an instant high-protein lunch."
@@ -6878,7 +7070,7 @@
       "title": "Warm Turmeric, Ginger & Cinnamon Golden Milk",
       "subtitle": "Soothing cow or soya milk infused with fresh ginger, turmeric, and cinnamon",
       "cuisine": "Ugandan",
-      "category": "juices",
+      "category": "teas",
       "image": "./images/turmeric-ginger-golden-milk.jpg",
       "prepMinutes": 3,
       "cookMinutes": 5,
@@ -6936,11 +7128,17 @@
       ],
       "steps": [
         {
-          "text": "Warm cow milk or soya milk in a small saucepan with turmeric, grated ginger, cinnamon, and a pinch of black pepper for 4 minutes without boiling over.",
+          "text": "Measure 1.5 cups fresh cow milk or unsweetened soya milk into a small saucepan and peel and finely grate 1 teaspoon fresh ginger root."
+        },
+        {
+          "text": "Whisk in 1/2 teaspoon ground turmeric (or 1 teaspoon freshly grated turmeric root), grated ginger, 1/4 teaspoon ground cinnamon (or pinch cardamom), and a tiny pinch of freshly cracked black pepper (key for turmeric absorption)."
+        },
+        {
+          "text": "Warm slowly over medium-low heat for 4 to 5 minutes, whisking gently until steaming hot, frothy, and deeply golden — never let it boil over.",
           "timerMin": 4
         },
         {
-          "text": "Strain into a mug and sip warm — no refined sugar needed."
+          "text": "Strain through a fine mesh sieve into a warm mug and sip slowly in the evening (no refined sugar needed; warm milk and cinnamon taste naturally sweet)."
         }
       ],
       "ugandaTip": "Black pepper helps your body absorb turmeric curcumin much better."
@@ -7009,10 +7207,16 @@
       ],
       "steps": [
         {
-          "text": "Blend chilled soya or cow milk, banana slices, chia seeds, and cinnamon for 30 seconds until frothy and smooth."
+          "text": "Chill unsweetened soya milk (or cow milk) thoroughly and slice 1 ripe spotted bogoya banana into coins (frozen banana slices make an even thicker, frostier shake)."
         },
         {
-          "text": "Pour into a tall glass and drink right away or chill 10 minutes for a thicker shake."
+          "text": "Combine 1.5 cups chilled milk, sliced banana, 1 tablespoon chia seeds, 1/4 teaspoon cinnamon, and a tiny drop of vanilla in your blender."
+        },
+        {
+          "text": "Blend on high speed for 30 to 40 seconds until completely smooth, creamy, and lightly frothy."
+        },
+        {
+          "text": "Pour into a tall glass and drink right away for a light shake, or chill 10 minutes so the chia seeds thicken it into a creamy protein smoothie."
         }
       ],
       "ugandaTip": "Add 1 teaspoon natural groundnut paste if you want an extra post-gym protein boost."
@@ -7090,10 +7294,16 @@
       ],
       "steps": [
         {
-          "text": "Combine rolled oats, chia seeds, cinnamon pinch, milk, and plain yogurt in a jar and stir well."
+          "text": "Place 1/2 cup rolled oats, 1 tablespoon chia seeds, 1/4 teaspoon cinnamon, and a tiny pinch of salt into a clean glass jar or lidded bowl."
         },
         {
-          "text": "Refrigerate overnight (or at least 2 hours), then top with fresh diced mango, pawpaw, or banana before eating."
+          "text": "Pour in 1/2 cup cow or soya milk plus 1/3 cup plain unsweetened yogurt, stirring thoroughly down to the bottom corners so no dry oats or chia clumps remain."
+        },
+        {
+          "text": "Seal the jar and refrigerate overnight (or for at least 2 hours) until oats are soft, creamy, and pudding-like."
+        },
+        {
+          "text": "Give it a quick stir in the morning (adding a splash of milk if thick) and layer diced fresh mango, pawpaw, banana, or berries on top right before eating."
         }
       ],
       "ugandaTip": "Prepare 2 or 3 jars at once — they stay fresh and creamy in the fridge for up to 3 days."
@@ -7180,11 +7390,17 @@
       ],
       "steps": [
         {
-          "text": "Rub tilapia fillets with turmeric, cumin, salt, and lemon; sear in 1 teaspoon oil for 4 minutes per side (8 minutes total) until flaky.",
+          "text": "Pat fresh tilapia fillets completely dry; rub both sides with 1/2 teaspoon turmeric, 1/2 teaspoon ground cumin, 1/2 teaspoon salt, black pepper, and a squeeze of lemon juice."
+        },
+        {
+          "text": "Whisk 1/2 cup plain unsweetened yogurt with 1/4 teaspoon minced garlic, 2 tablespoons chopped fresh mint, squeeze of lemon, and pinch of salt; chop crisp cucumber and ripe tomatoes into a fresh side salad."
+        },
+        {
+          "text": "Heat 1 teaspoon oil in a non-stick skillet over medium-high heat; sear seasoned tilapia fillets for 4 minutes undisturbed until golden underneath, then flip gently and cook 3 to 4 minutes more until opaque and flaky.",
           "timerMin": 8
         },
         {
-          "text": "Whisk plain yogurt with minced garlic, chopped mint, and lemon juice; spoon alongside cucumber-tomato salad and warm fish."
+          "text": "Arrange cucumber-tomato salad in a wide bowl, nestle warm spiced tilapia on top, and spoon generous swirls of chilled garlicky mint-yogurt over the fish with a fresh lemon wedge."
         }
       ],
       "ugandaTip": "Swap tilapia for pan-seared chicken strips anytime using the exact same yogurt-mint sauce."
@@ -7266,10 +7482,16 @@
       ],
       "steps": [
         {
-          "text": "Combine chilled cubed mango, pineapple, pawpaw, and watermelon in a wide bowl."
+          "text": "Chill ripe sweet mango, pineapple, pawpaw, and watermelon before cutting so the fruit salad serves crisp and refreshing."
         },
         {
-          "text": "Drizzle with fresh lime juice and passion fruit pulp, scatter torn mint leaves and chia seeds, and toss gently."
+          "text": "Cube all four fruits into uniform bite-sized pieces and place gently into a wide chilled serving bowl."
+        },
+        {
+          "text": "Halve 2 ripe passion fruits and scoop the tart golden pulp directly over the cut fruit alongside freshly squeezed juice of 1 lime."
+        },
+        {
+          "text": "Scatter torn fresh mint leaves and 1 teaspoon chia seeds over top, fold gently twice so soft pawpaw and mango stay neat, and serve chilled."
         }
       ],
       "ugandaTip": "Spoon over plain unsweetened yogurt for an instant high-protein breakfast or afternoon snack."
@@ -7342,10 +7564,16 @@
       ],
       "steps": [
         {
-          "text": "Arrange chilled watermelon cubes and sliced cucumber on a shallow platter."
+          "text": "Chill sweet red watermelon and crisp cucumber well; cut watermelon into neat bite-sized cubes and slice cucumber into crisp half-moons (keeping the green peel on for color and crunch)."
         },
         {
-          "text": "Squeeze fresh lime over top, add torn mint leaves, a tiny pinch of sea salt, black pepper, and crumbled feta or avocado."
+          "text": "Arrange chilled watermelon cubes and cucumber half-moons evenly across a wide shallow platter or salad bowl."
+        },
+        {
+          "text": "Squeeze fresh lime juice over the platter and season lightly with a tiny pinch of sea salt and freshly cracked black pepper (salt unlocks deep watermelon sweetness)."
+        },
+        {
+          "text": "Finish with torn fresh garden mint leaves and crumbled feta cheese (or diced ripe avocado) right before serving so it stays crisp and juicy."
         }
       ],
       "ugandaTip": "Make right before serving so the watermelon stays crisp and juicy."
@@ -7603,10 +7831,16 @@
       ],
       "steps": [
         {
-          "text": "Whisk plain yogurt with lemon juice, tiny garlic pinch, salt, and black pepper in a mixing bowl."
+          "text": "Dice cooked chicken breast, crisp cucumber, red onion (rinsed briefly in cold water), and celery into neat bite-sized pieces, and finely chop fresh coriander."
         },
         {
-          "text": "Fold in diced cooked chicken, cucumber, red onion, coriander, and avocado cubes until evenly coated."
+          "text": "In a large mixing bowl, whisk 1/2 cup thick plain unsweetened yogurt with juice of 1/2 fresh lemon, a tiny pinch of grated garlic, 1/2 teaspoon salt, and cracked black pepper until smooth."
+        },
+        {
+          "text": "Add the diced chicken, cucumber, red onion, and coriander to the bowl and toss thoroughly so every piece is lightly coated in the creamy yogurt dressing."
+        },
+        {
+          "text": "Cube half a ripe avocado last and fold it in gently with 2 light turns so it stays neat and creamy; serve chilled on crisp lettuce or whole-wheat toast."
         }
       ],
       "ugandaTip": "Scoop onto crisp lettuce leaves, eat with whole-wheat toast, or pack straight into a lunch box."
@@ -7688,11 +7922,17 @@
       ],
       "steps": [
         {
-          "text": "Sear or grill seasoned chicken breast for 5 minutes per side until juicy and cooked through, then rest 3 minutes and slice.",
+          "text": "Season skinless chicken breast with 1/2 teaspoon salt, paprika, black pepper, and a squeeze of lime. Sear or grill in a hot lightly oiled pan over medium-high heat for 5 minutes per side until golden and cooked through.",
           "timerMin": 10
         },
         {
-          "text": "Toss leafy greens, mango cubes, soaked red onion, and avocado with lime juice and 1 teaspoon olive oil. Top with warm sliced chicken."
+          "text": "Transfer cooked chicken to a cutting board and let rest 3 full minutes before slicing on the diagonal so all juices stay locked inside."
+        },
+        {
+          "text": "Meanwhile, toss rinsed baby spinach or crisp lettuce, firm ripe mango cubes, soaked red onion slices, and diced avocado in a wide bowl with juice of 1 fresh lime, 1 teaspoon olive oil, and pinch of salt."
+        },
+        {
+          "text": "Fan the warm sliced herb chicken over the bright mango greens, scatter extra fresh coriander, and serve immediately."
         }
       ],
       "ugandaTip": "Swap mango for fresh pineapple chunks whenever mango is out of season."
@@ -7774,11 +8014,17 @@
       ],
       "steps": [
         {
-          "text": "Boil or roast cubed beetroot at 200°C / 400°F for 20 to 25 minutes until fork-tender, then cool slightly.",
+          "text": "Peel fresh red beetroot and cut into 2 cm wedges. Boil in lightly salted water (or toss with 1/2 teaspoon oil and roast at 200°C / 400°F) for 20 to 25 minutes until fork-tender, then cool slightly.",
           "timerMin": 22
         },
         {
-          "text": "Toss warm or chilled beetroot with grated carrots, chopped herbs, citrus juice, cumin pinch, salt, and 1 teaspoon oil. Top with crushed roasted groundnuts."
+          "text": "While beetroot cooks, peel and coarsely grate sweet carrots, chop fresh coriander or mint leaves, and crush roasted groundnuts (or toast simsim seeds)."
+        },
+        {
+          "text": "Whisk fresh orange or lemon juice with 1 teaspoon olive oil, 1/4 teaspoon ground cumin, 1/2 teaspoon salt, and black pepper in a mixing bowl."
+        },
+        {
+          "text": "Toss warm or chilled beetroot wedges, grated carrots, and fresh herbs with the citrus-cumin dressing, and scatter crushed roasted groundnuts over top right before serving."
         }
       ],
       "ugandaTip": "Boil extra beetroots at once — keep them in the fridge for 4 days to toss into any salad or juice."
@@ -7860,10 +8106,16 @@
       ],
       "steps": [
         {
-          "text": "Combine chunked cucumber, tomatoes, bell pepper, soaked red onion, and fresh coriander or parsley."
+          "text": "Soak thinly sliced red onion in cold salted water for 5 minutes, then drain well. Chunk crisp cucumber, firm ripe tomatoes, and sweet bell pepper into uniform bite-sized pieces."
         },
         {
-          "text": "Whisk lemon juice, 1 tablespoon olive oil, dried oregano, salt, and black pepper; toss gently and fold in avocado."
+          "text": "In a small cup, whisk juice of 1 fresh lemon, 1 tablespoon olive oil, 1/2 teaspoon dried oregano, 1/2 teaspoon salt, and cracked black pepper until emulsified."
+        },
+        {
+          "text": "Combine cucumber, tomatoes, bell pepper, drained red onion, and chopped fresh coriander or parsley in a large bowl, tossing cleanly with the lemon-oregano dressing."
+        },
+        {
+          "text": "Cube ripe avocado last and fold gently over top so it stays bright and intact, serving immediately while crisp."
         }
       ],
       "ugandaTip": "Keep this 5-minute veggie salad beside pilau, baked Irish wedges, or grilled fish to hit half-a-plate of vegetables effortlessly."
@@ -7936,10 +8188,16 @@
       ],
       "steps": [
         {
-          "text": "Combine olive oil, fresh lemon juice, grated garlic, oregano, pinch of salt, and black pepper in a small clean jar."
+          "text": "Squeeze 3 tablespoons fresh lemon or lime juice into a small clean glass jar and finely grate 1 small clove of fresh garlic directly into the citrus juice (acid mellows raw garlic bite)."
         },
         {
-          "text": "Close the lid tightly and shake vigorously for 15 seconds until thick and glossy. Drizzle 1 tablespoon per salad bowl."
+          "text": "Add 3 tablespoons extra-virgin olive oil, 1/2 teaspoon dried oregano (or 1 tablespoon finely chopped coriander), 1/4 teaspoon sea salt, and cracked black pepper."
+        },
+        {
+          "text": "Screw the lid on tightly and shake vigorously for 15 seconds until the oil and citrus emulsify into a thick, glossy vinaigrette."
+        },
+        {
+          "text": "Taste with a crisp cucumber slice to adjust salt or tang; drizzle 1 tablespoon per salad bowl and store leftovers chilled up to 4 days (bring to room temp and shake before reusing)."
         }
       ],
       "ugandaTip": "Make a double batch on Sunday — keeps fresh in the fridge for 5 days (shake well before pouring)."
@@ -8012,10 +8270,16 @@
       ],
       "steps": [
         {
-          "text": "Whisk plain yogurt, lemon juice, grated garlic, chopped mint or coriander, pinch of salt, and black pepper until smooth."
+          "text": "Finely chop a generous tablespoon of fresh mint or coriander leaves and grate 1/2 small garlic clove into a fine paste so there are no sharp raw chunks."
         },
         {
-          "text": "Add 1 tablespoon cold water for a light salad drizzle, or keep thick as a dip for baked wedges."
+          "text": "Place 1/2 cup plain unsweetened yogurt in a bowl and whisk smoothly with 1.5 tablespoons fresh lemon juice, the grated garlic, chopped herbs, 1/4 teaspoon salt, and cracked black pepper."
+        },
+        {
+          "text": "Keep thick as a cooling dip for baked cassava/Irish wedges and skewers, OR whisk in 1 to 2 tablespoons cold water until it reaches a light pourable salad-drizzle consistency."
+        },
+        {
+          "text": "Rest 5 minutes in the fridge so the mint and garlic infuse through the yogurt; stores cleanly in a covered jar for up to 3 days."
         }
       ],
       "ugandaTip": "Stir in 2 tablespoons of finely grated cucumber to turn this into an authentic cooling Greek tzatziki."
@@ -8088,10 +8352,16 @@
       ],
       "steps": [
         {
-          "text": "Whisk light soy sauce, fresh lime juice, grated ginger, garlic, oil, and a pinch of chili flakes in a small bowl or jar."
+          "text": "Peel and finely grate 1 teaspoon fresh ginger root and 1/2 clove garlic into a small jar or mixing bowl."
         },
         {
-          "text": "Toss over crunchy shredded cabbage, carrots, or warm seared chicken/beef salads and finish with toasted simsim."
+          "text": "Add 2 tablespoons light soy sauce, 2 tablespoons freshly squeezed lime juice, 1 tablespoon toasted sesame or sunflower oil, and a small pinch of chili flakes."
+        },
+        {
+          "text": "Whisk briskly (or shake tightly in a jar) for 15 seconds until blended and glossy, tasting to balance lime tang with savory soy."
+        },
+        {
+          "text": "Toss over crunchy shredded cabbage, carrots, or warm seared chicken/beef salads and finish with toasted simsim seeds."
         }
       ],
       "ugandaTip": "If you do not have sesame oil, lightly toasting 1 teaspoon of Ugandan simsim seeds gives the exact same nutty aroma."
@@ -8164,10 +8434,16 @@
       ],
       "steps": [
         {
-          "text": "Blend avocado, fresh coriander, lime juice, garlic, pinch of cumin, salt, and 4 tablespoons cold water until completely silky."
+          "text": "Scoop 1/2 ripe soft avocado into a blender with a small handful of rinsed fresh coriander (leaves and tender stems), 1/2 small garlic clove, and freshly squeezed juice of 1 lime."
         },
         {
-          "text": "Add 1 more tablespoon water if needed until pourable. Drizzle generously over bean salads or grain bowls."
+          "text": "Add 1/4 teaspoon ground cumin, 1/4 teaspoon sea salt, cracked black pepper, and 4 tablespoons cold water."
+        },
+        {
+          "text": "Blend on high speed for 30 seconds, scraping down the sides once, until velvety, pale green, and completely lump-free."
+        },
+        {
+          "text": "Thin with 1 more tablespoon cold water if needed until pourable; drizzle over bean salads, grilled tilapia, or grain bowls and store tightly covered up to 24 hours."
         }
       ],
       "ugandaTip": "The generous lime juice keeps this green dressing fresh in an airtight jar for up to 2 days without browning."
@@ -8231,10 +8507,16 @@
       ],
       "steps": [
         {
-          "text": "Scoop passion fruit pulp into a small jar (leave seeds in for crunch or push through a small sieve for smooth dressing)."
+          "text": "Halve 2 ripe sweet passion fruits and scoop the fragrant pulp into a small clean jar (keep the crunchy black seeds in for texture, or press through a fine sieve for a smooth golden dressing)."
         },
         {
-          "text": "Add olive oil, lemon squeeze, pinch of salt, and cracked black pepper; shake well and pour over fresh leafy salads."
+          "text": "Add 2 tablespoons olive or cold-pressed sunflower oil, a squeeze of fresh lemon juice, 1/2 teaspoon mustard (optional), 1/4 teaspoon sea salt, and cracked black pepper."
+        },
+        {
+          "text": "Seal the jar tightly and shake vigorously for 15 seconds until thick, tangy, and well emulsified."
+        },
+        {
+          "text": "Drizzle 1 to 2 tablespoons over fresh leafy green salads, mango-chicken bowls, or roasted root vegetables right before serving."
         }
       ],
       "ugandaTip": "Tastes restaurant-quality over spinach, sliced avocado, grilled chicken, and roasted beetroot."
@@ -8307,10 +8589,16 @@
       ],
       "steps": [
         {
-          "text": "Whisk simsim or groundnut paste with lime juice, grated ginger, garlic, and salt in a small bowl."
+          "text": "Spoon 2 tablespoons smooth natural toasted simsim paste (tahini) or smooth unsweetened groundnut paste into a small mixing bowl."
         },
         {
-          "text": "Beat in warm water 1 tablespoon at a time until it turns into a smooth, pourable creamy drizzle."
+          "text": "Add freshly squeezed juice of 1 lime, 1/2 teaspoon finely grated fresh ginger, a tiny pinch of grated garlic, 1/4 teaspoon salt, and a pinch of chili flakes; stir into a thick paste."
+        },
+        {
+          "text": "Whisk in warm water 1 tablespoon at a time (about 3 to 4 tablespoons total) — the paste will thicken at first, then suddenly turn silky, pale, and pourable."
+        },
+        {
+          "text": "Taste and adjust lime or salt, then drizzle over roasted sweet potatoes, warm bean bowls, or crunchy cabbage slaws."
         }
       ],
       "ugandaTip": "Adding warm (not cold) water is the trick that turns thick groundnut or simsim paste silky smooth in seconds."
