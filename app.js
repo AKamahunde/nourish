@@ -1,5 +1,5 @@
 ﻿(() => {
-  const APP_VERSION = 45;
+  const APP_VERSION = 46;
   const MEAL_SLOTS = [
     { id: 'breakfast', label: 'Breakfast' },
     { id: 'lunch', label: 'Lunch' },

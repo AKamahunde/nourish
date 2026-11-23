@@ -1,6 +1,6 @@
-﻿const SHELL_CACHE = 'nourishtable-shell-v45';
+﻿const SHELL_CACHE = 'nourishtable-shell-v46';
 // Keep IMG_CACHE stable across minor text/code updates so mobile devices do not re-download 130+ photos.
-const IMG_CACHE = 'nourishtable-images-v12';
+const IMG_CACHE = 'nourishtable-images-v13';
 
 const SHELL_ASSETS = [
   './',
