@@ -295,7 +295,6 @@
     $('pantryCountBadge').classList.toggle('hidden', pantryCount === 0);
 
     if (isKitchen) {
-      $('spotlightCard').classList.add('hidden');
       const customTokens = (appState.pantryHave || []).filter(
         (t) => !PANTRY_STAPLES.some((s) => s.key === t)
       );
@@ -368,28 +367,6 @@
     }
     $('moreFiltersDrawer')?.classList.toggle('hidden', !ui.filtersOpen);
     $('resetExtraFiltersBtn')?.classList.toggle('hidden', extraCount === 0);
-
-    const showSpotlight = ui.category === 'all' && ui.cuisine === 'All' && !ui.goal && !ui.search.trim();
-    const spotlightEl = $('spotlightCard');
-    if (showSpotlight && data.RECIPES.length) {
-      const dayIdx = Math.floor(Date.now() / 86400000) % data.RECIPES.length;
-      const pick = data.RECIPES[dayIdx];
-      spotlightEl.classList.remove('hidden');
-      spotlightEl.dataset.openRecipe = pick.id;
-      spotlightEl.innerHTML = `
-        <div class="spotlight-media">
-          <img src="${escapeHtml(pick.image)}" alt="${escapeHtml(pick.title)}" width="640" height="480" decoding="async" fetchpriority="high" />
-          <div class="spotlight-scrim"></div>
-          <div class="spotlight-overlay">
-            <span class="spotlight-badge">Today's Fresh Pick · ${pick.totalMinutes} min</span>
-            <h2 class="spotlight-title">${escapeHtml(pick.title)}</h2>
-            <p class="spotlight-sub">${escapeHtml(pick.healthNote)}</p>
-          </div>
-        </div>
-      `;
-    } else {
-      spotlightEl.classList.add('hidden');
-    }
 
     const list = getFilteredRecipes();
     $('recipeGridHeading').textContent = ui.category === 'all' ? 'All Recipes' : getCategoryLabel(ui.category);
@@ -543,44 +520,6 @@
     });
   }
 
-  function renderMonthCalendar() {
-    const box = $('monthCalendarBox');
-    box.classList.toggle('hidden', !ui.showMonthCal);
-    $('calMonthToggleBtn').classList.toggle('active', ui.showMonthCal);
-    if (!ui.showMonthCal) return;
-
-    const ref = parseYMD(ui.selectedDate);
-    const y = ref.getFullYear();
-    const m = ref.getMonth();
-    const monthLabel = ref.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    const first = new Date(y, m, 1);
-    const startOffset = (first.getDay() + 6) % 7;
-    const gridStart = new Date(y, m, 1 - startOffset);
-
-    const cells = Array.from({ length: 42 }, (_, idx) => {
-      const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + idx);
-      const ymd = toYMD(d);
-      const isOther = d.getMonth() !== m;
-      const isSelected = ymd === ui.selectedDate;
-      const hasDot = dayHasMeals(ymd);
-      return `
-        <button class="month-cell ${isOther ? 'other-month' : ''} ${isSelected ? 'active' : ''}" type="button" data-select-date="${ymd}">
-          <span>${d.getDate()}</span>
-          ${hasDot ? '<span class="day-dot"></span>' : ''}
-        </button>
-      `;
-    }).join('');
-
-    box.innerHTML = `
-      <div class="month-cal-title">${escapeHtml(monthLabel)}</div>
-      <div class="month-cal-grid">
-        <span class="month-dow">M</span><span class="month-dow">T</span><span class="month-dow">W</span>
-        <span class="month-dow">T</span><span class="month-dow">F</span><span class="month-dow">S</span><span class="month-dow">S</span>
-        ${cells}
-      </div>
-    `;
-  }
-
   function renderPlan() {
     renderTodayHero();
 
@@ -598,8 +537,6 @@
     if (isGrid) {
       renderWeekGrid();
     }
-
-    renderMonthCalendar();
 
     $('weekStrip').innerHTML = week.map(({ date, ymd }) => {
       const dow = date.toLocaleDateString('en-US', { weekday: 'short' });
@@ -663,12 +600,6 @@
         </div>
       `;
     }).join('');
-
-    const favRecipes = appState.favorites.map(getRecipeById).filter(Boolean);
-    $('favCountLabel').textContent = `${favRecipes.length} saved`;
-    $('favoritesGrid').innerHTML = favRecipes.length
-      ? favRecipes.map((r, idx) => renderRecipeCard(r, null, idx)).join('')
-      : `<div class="empty-state">Tap the heart on any salad, meal, breakfast, or juice to keep your go-to dishes right here.</div>`;
   }
 
   const QUICK_GROCERY_STAPLES = [
@@ -1168,7 +1099,6 @@
   }
 
   function renderAll() {
-    $('headerFavCount').textContent = String(appState.favorites.length);
     renderDiscover();
     renderPlan();
     renderGroceries();
@@ -1906,7 +1836,6 @@
       btn.addEventListener('click', () => setView(btn.dataset.view));
     });
 
-    $('headerQuickFavBtn').addEventListener('click', () => setView('plan'));
     $('openRandomMealBtn').addEventListener('click', openRandomModal);
     $('closeRandomModalBtn').addEventListener('click', closeRandomModal);
     $('randomMealModal').addEventListener('click', (e) => {
@@ -2006,11 +1935,6 @@
     $('calTodayBtn').addEventListener('click', () => {
       ui.selectedDate = todayStr;
       ui.weekMonday = toYMD(getMondayOfWeek(new Date()));
-      renderPlan();
-    });
-
-    $('calMonthToggleBtn').addEventListener('click', () => {
-      ui.showMonthCal = !ui.showMonthCal;
       renderPlan();
     });
 

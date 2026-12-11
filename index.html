@@ -30,9 +30,6 @@
 
       <div class="header-actions">
         <button id="openRandomMealBtn" class="pill-btn accent-pill-btn" type="button" title="Random meal generator"></button>
-        <button id="headerQuickFavBtn" class="pill-btn" type="button" title="View saved recipes">
-          <span id="headerFavCount">0</span> Saved
-        </button>
       </div>
     </header>
 
@@ -90,8 +87,6 @@
           <div id="pantryStaplesGrid" class="pantry-chips"></div>
         </article>
 
-        <article id="spotlightCard" class="spotlight-card"></article>
-
         <div class="section-head">
           <h2 id="recipeGridHeading" class="section-title">All Recipes</h2>
           <span id="recipeCountLabel" class="muted-label"></span>
@@ -128,7 +123,6 @@
               <button id="calPrevBtn" class="cal-icon-btn" type="button" aria-label="Previous week">&lsaquo;</button>
               <button id="calTodayBtn" class="cal-text-btn" type="button">Today</button>
               <button id="calNextBtn" class="cal-icon-btn" type="button" aria-label="Next week">&rsaquo;</button>
-              <button id="calMonthToggleBtn" class="cal-text-btn" type="button">Month</button>
             </div>
           </div>
 
@@ -138,7 +132,6 @@
           </div>
 
           <div id="planDayContainer">
-            <div id="monthCalendarBox" class="month-cal hidden"></div>
             <div id="weekStrip" class="week-strip"></div>
 
             <div class="selected-day-bar">
@@ -178,12 +171,6 @@
             <button id="clearWeekPlanBtn" class="ghost-btn" type="button">Clear Week</button>
           </div>
         </article>
-
-        <div class="section-head">
-          <h2 class="section-title">Saved Favorites</h2>
-          <span id="favCountLabel" class="muted-label"></span>
-        </div>
-        <div id="favoritesGrid" class="recipe-grid"></div>
       </section>
 
       <!-- GROCERIES VIEW -->
@@ -198,18 +185,6 @@
             <div class="grocery-progress-ring">
               <span id="groceryCheckedRatio">0/0</span>
               <small>Packed</small>
-            </div>
-          </div>
-
-          <div class="pl-bridge-box">
-            <div class="pl-bridge-text">
-              <strong>Log in your Home Screen PocketLedger</strong>
-              <span>Copy the amount or paste-ready line, then switch to your Home Screen PocketLedger app and paste.</span>
-            </div>
-            <div class="pl-bridge-actions">
-              <button id="copyForPocketLedgerBtn" class="primary-btn" type="button"></button>
-              <button id="copyAmountBtn" class="secondary-btn" type="button"></button>
-              <button id="copyGrocerySummaryBtn" class="secondary-btn" type="button"></button>
             </div>
           </div>
         </article>
@@ -298,6 +273,18 @@
               <input id="customItemUgx" class="text-input ugx-input" type="number" min="0" step="500" placeholder="UGX" />
               <button class="secondary-btn" type="submit">Add</button>
             </form>
+
+            <div class="pl-bridge-box" style="margin-top:12px;">
+              <div class="pl-bridge-text">
+                <strong>PocketLedger Sync</strong>
+                <span>Copy the market total or summary to paste into PocketLedger.</span>
+              </div>
+              <div class="pl-bridge-actions">
+                <button id="copyForPocketLedgerBtn" class="primary-btn" type="button"></button>
+                <button id="copyAmountBtn" class="secondary-btn" type="button"></button>
+                <button id="copyGrocerySummaryBtn" class="secondary-btn" type="button"></button>
+              </div>
+            </div>
           </div>
         </details>
       </section>
