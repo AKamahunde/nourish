@@ -1,4 +1,4 @@
-﻿const SHELL_CACHE = 'nourishtable-shell-v47';
+﻿const SHELL_CACHE = 'nourishtable-shell-v48';
 // Keep IMG_CACHE stable across minor text/code updates so mobile devices do not re-download 130+ photos.
 const IMG_CACHE = 'nourishtable-images-v14';
 
@@ -48,6 +48,24 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) {
+          client.focus();
+          client.postMessage({ type: 'OPEN_PLANNER' });
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow('./');
+      }
+    })
+  );
 });
 
 self.addEventListener('fetch', (event) => {

@@ -1,5 +1,6 @@
 ﻿(() => {
-  const APP_VERSION = 47;
+  const APP_VERSION = 48;
+  const CUSTOM_MEAL_PREFIX = 'text:';
   const MEAL_SLOTS = [
     { id: 'breakfast', label: 'Breakfast' },
     { id: 'lunch', label: 'Lunch' },
@@ -76,7 +77,8 @@
   const todayStr = toYMD(new Date());
 
   const ui = {
-    view: 'discover',
+    view: 'plan',
+    planMode: 'grid',
     discoverMode: 'browse',
     guideMode: 'guide',
     groceryAisleFilter: 'all',
@@ -398,6 +400,15 @@
   }
 
   // Meal Calendar helpers
+  function isCustomMeal(entry) {
+    return typeof entry === 'string' && entry.startsWith(CUSTOM_MEAL_PREFIX);
+  }
+
+  function getMealTitle(entry) {
+    if (isCustomMeal(entry)) return entry.slice(CUSTOM_MEAL_PREFIX.length);
+    return getRecipeById(entry)?.title || '';
+  }
+
   function getDayRecord(ymd) {
     const rec = appState.calendarPlan[ymd];
     return {
@@ -406,6 +417,117 @@
       dinner: Array.isArray(rec?.dinner) ? rec.dinner : [],
       juice: Array.isArray(rec?.juice) ? rec.juice : []
     };
+  }
+
+  function getWeekMeta(mondayYmd) {
+    const meta = appState.weekMeta?.[mondayYmd];
+    return {
+      budgetUgx: Number(meta?.budgetUgx) || 0,
+      notes: typeof meta?.notes === 'string' ? meta.notes : ''
+    };
+  }
+
+  function renderTodayHero() {
+    const todayDate = parseYMD(todayStr);
+    const titleEl = $('todayHeroTitle');
+    if (titleEl) {
+      titleEl.textContent = todayDate.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+    const dot = $('reminderStatusDot');
+    if (dot) {
+      dot.classList.toggle('active', Boolean(appState.settings.reminders?.enabled));
+    }
+
+    const listEl = $('todayMealsList');
+    if (!listEl) return;
+
+    const rec = getDayRecord(todayStr);
+    const doneMap = appState.mealDone?.[todayStr] || {};
+    const mainSlots = MEAL_SLOTS.filter((s) => s.id !== 'juice' || rec.juice.length > 0);
+
+    listEl.innerHTML = mainSlots.map((slot) => {
+      const entries = rec[slot.id] || [];
+      const isDone = Boolean(doneMap[slot.id]);
+      const names = entries.map(getMealTitle).filter(Boolean);
+      const summary = names.length ? names.join(' · ') : 'Nothing planned yet';
+      const firstRecipe = entries.find((e) => !isCustomMeal(e) && getRecipeById(e));
+
+      return `
+        <div class="today-meal-row ${isDone ? 'is-done' : ''}">
+          <button class="today-done-btn ${isDone ? 'checked' : ''}" type="button" data-toggle-done="${slot.id}" aria-label="Mark ${escapeHtml(slot.label)} done">
+            ${isDone ? '&#10003;' : ''}
+          </button>
+          <div class="today-meal-text" ${firstRecipe ? `data-open-recipe="${escapeHtml(firstRecipe)}"` : `data-pick-for-date="${todayStr}" data-pick-slot="${slot.id}"`}>
+            <span class="today-slot-tag">${escapeHtml(slot.label === 'Dinner' ? 'Supper' : slot.label)}</span>
+            <strong class="today-meal-name ${names.length ? '' : 'empty'}">${escapeHtml(summary)}</strong>
+          </div>
+          <button class="day-add-btn" type="button" data-pick-for-date="${todayStr}" data-pick-slot="${slot.id}" aria-label="Edit ${escapeHtml(slot.label)}">
+            ${icons.get('plus')}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderWeekGrid() {
+    const gridEl = $('weekGridTable');
+    if (!gridEl) return;
+    const week = getWeekDates(ui.weekMonday);
+    const cols = [
+      { id: 'breakfast', label: 'Breakfast' },
+      { id: 'lunch', label: 'Lunch' },
+      { id: 'dinner', label: 'Supper' }
+    ];
+
+    const headerHtml = `
+      <div class="wg-row wg-header">
+        <div class="wg-day-cell">Day</div>
+        ${cols.map((c) => `<div class="wg-head-cell">${c.label}</div>`).join('')}
+      </div>
+    `;
+
+    const rowsHtml = week.map(({ date, ymd }) => {
+      const rec = getDayRecord(ymd);
+      const isToday = ymd === todayStr;
+      const dayShort = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+      const dayNum = date.getDate();
+
+      const cellsHtml = cols.map((c) => {
+        const entries = rec[c.id] || [];
+        const labels = entries.map(getMealTitle).filter(Boolean);
+        return `
+          <button class="wg-cell ${labels.length ? 'filled' : ''}" type="button" data-pick-for-date="${ymd}" data-pick-slot="${c.id}">
+            ${labels.length ? escapeHtml(labels.join(' + ')) : '<span class="wg-empty">+ Add</span>'}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="wg-row ${isToday ? 'is-today' : ''}">
+          <div class="wg-day-cell" data-select-date="${ymd}">
+            <strong>${dayShort}</strong>
+            <small>${dayNum}</small>
+          </div>
+          ${cellsHtml}
+        </div>
+      `;
+    }).join('');
+
+    gridEl.innerHTML = headerHtml + rowsHtml;
+
+    const meta = getWeekMeta(ui.weekMonday);
+    const budgetInput = $('weekBudgetInput');
+    if (budgetInput && document.activeElement !== budgetInput) {
+      budgetInput.value = meta.budgetUgx > 0 ? String(meta.budgetUgx) : '';
+    }
+    const notesInput = $('weekNotesInput');
+    if (notesInput && document.activeElement !== notesInput) {
+      notesInput.value = meta.notes;
+    }
   }
 
   function dayHasMeals(ymd) {
@@ -460,10 +582,22 @@
   }
 
   function renderPlan() {
+    renderTodayHero();
+
     const week = getWeekDates(ui.weekMonday);
     const firstLbl = week[0].date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const lastLbl = week[6].date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     $('calRangeLabel').textContent = `${firstLbl} – ${lastLbl}`;
+
+    const isGrid = ui.planMode === 'grid';
+    $('planModeDayBtn')?.classList.toggle('active', !isGrid);
+    $('planModeGridBtn')?.classList.toggle('active', isGrid);
+    $('planDayContainer')?.classList.toggle('hidden', isGrid);
+    $('planWeekGridContainer')?.classList.toggle('hidden', !isGrid);
+
+    if (isGrid) {
+      renderWeekGrid();
+    }
 
     renderMonthCalendar();
 
@@ -488,8 +622,20 @@
     const dayRec = getDayRecord(ui.selectedDate);
     $('daySlotsContainer').innerHTML = MEAL_SLOTS.map((slot) => {
       const ids = dayRec[slot.id] || [];
-      const itemsHtml = ids.map((rId, idx) => {
-        const r = getRecipeById(rId);
+      const itemsHtml = ids.map((entry, idx) => {
+        if (isCustomMeal(entry)) {
+          return `
+            <div class="slot-meal-row slot-custom-row">
+              <div class="slot-custom-badge">Quick</div>
+              <div class="slot-meal-info">
+                <strong>${escapeHtml(getMealTitle(entry))}</strong>
+                <span>Custom meal</span>
+              </div>
+              <button class="day-meal-remove" type="button" data-remove-slot="${slot.id}" data-remove-idx="${idx}" aria-label="Remove">&times;</button>
+            </div>
+          `;
+        }
+        const r = getRecipeById(entry);
         if (!r) return '';
         return `
           <div class="slot-meal-row">
@@ -1269,10 +1415,30 @@
     $('dayPickerModal').classList.remove('hidden');
   }
 
-  function openRecipePickerForSlot(slotId) {
+  function openRecipePickerForSlot(slotId, targetYmd = ui.selectedDate) {
     const slotLabel = MEAL_SLOTS.find((s) => s.id === slotId)?.label || slotId;
-    const selLabel = parseYMD(ui.selectedDate).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
-    $('dayPickerTitle').textContent = `${slotLabel} · ${selLabel}`;
+    const displaySlot = slotLabel === 'Dinner' ? 'Supper' : slotLabel;
+    const selLabel = parseYMD(targetYmd).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+    $('dayPickerTitle').textContent = `${displaySlot} · ${selLabel}`;
+
+    const currentEntries = getDayRecord(targetYmd)[slotId] || [];
+    const currentHtml = currentEntries.length
+      ? `
+        <div class="picker-current-box">
+          <span class="muted-label">Currently planned:</span>
+          <div class="picker-current-chips">
+            ${currentEntries.map((entry, idx) => `
+              <span class="picker-current-chip">
+                <span>${escapeHtml(getMealTitle(entry) || 'Meal')}</span>
+                <button type="button" data-picker-remove-date="${targetYmd}" data-picker-remove-slot="${slotId}" data-picker-remove-idx="${idx}" aria-label="Remove">&times;</button>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `
+      : '';
+
+    const quickChips = ['Your choice...', 'Leftovers', 'Bread + Eggs + Black Tea', 'Matooke + Gnut Paste', 'Fruits & Water'];
 
     const sorted = [...data.RECIPES].sort((a, b) => {
       const score = (rec) => {
@@ -1284,17 +1450,256 @@
       return score(a) - score(b);
     });
 
-    $('dayPickerBody').innerHTML = sorted.map((r) => `
-      <button class="day-pick-btn" type="button" data-assign-date="${ui.selectedDate}" data-assign-slot="${slotId}" data-assign-recipe="${escapeHtml(r.id)}">
-        <span>${escapeHtml(r.title)}</span>
-        <span class="muted-label">${escapeHtml(getCategoryLabel(r.category))} · ${r.totalMinutes}m</span>
-      </button>
-    `).join('');
+    $('dayPickerBody').innerHTML = `
+      ${currentHtml}
+      <form id="quickMealForm" class="quick-add-form" data-quick-date="${targetYmd}" data-quick-slot="${slotId}">
+        <input id="quickMealInput" class="text-input" type="text" placeholder="Type any meal (e.g. Katogo + Avocado)" />
+        <button class="primary-btn compact-btn" type="submit">Add</button>
+      </form>
+      <div class="quick-meal-chips">
+        ${quickChips.map((chip) => `
+          <button class="chip" type="button" data-assign-date="${targetYmd}" data-assign-slot="${slotId}" data-assign-recipe="${escapeHtml(CUSTOM_MEAL_PREFIX + chip)}">${escapeHtml(chip)}</button>
+        `).join('')}
+      </div>
+      <div class="picker-divider muted-label">Or pick from Cookbook recipes:</div>
+      ${sorted.map((r) => `
+        <button class="day-pick-btn" type="button" data-assign-date="${targetYmd}" data-assign-slot="${slotId}" data-assign-recipe="${escapeHtml(r.id)}">
+          <span>${escapeHtml(r.title)}</span>
+          <span class="muted-label">${escapeHtml(getCategoryLabel(r.category))} · ${r.totalMinutes}m</span>
+        </button>
+      `).join('')}
+    `;
     $('dayPickerModal').classList.remove('hidden');
   }
 
   function closeDayPicker() {
     $('dayPickerModal').classList.add('hidden');
+  }
+
+  const UGANDAN_STAPLES_WEEK = [
+    { breakfast: ['text:Milk + Vegetable Samosas'], lunch: ['text:Matooke + Gnut Paste + Greens'], dinner: ['text:Rice + Chicken + Salad'] },
+    { breakfast: ['text:Katogo + Byenda + Milk'], lunch: ['text:Posho + Beans + Greens'], dinner: ['text:Irish Potatoes + Greens'] },
+    { breakfast: ['text:Bread + Eggs + Black Tea'], lunch: ['text:Rice + Beef Stew'], dinner: ['text:Spaghetti + Mince + Tomatoes'] },
+    { breakfast: ['text:Mandazi + Millet Porridge'], lunch: ['text:Matooke + Fish + Greens'], dinner: ['text:Rice + Offals'] },
+    { breakfast: ['text:Katogo + Avocado'], lunch: ['text:Posho + Yams + Cowpeas'], dinner: ['text:Irish Potatoes + Liver'] },
+    { breakfast: ['text:Spaghetti + Sausages'], lunch: ['text:Kalo + Fish'], dinner: ['text:Matooke + Eggplant + Avocado'] },
+    { breakfast: ['text:Your choice...'], lunch: ['text:Your choice...'], dinner: ['text:Your choice...'] }
+  ];
+
+  async function loadUgandanStaplesWeek() {
+    const week = getWeekDates(ui.weekMonday);
+    week.forEach(({ ymd }, idx) => {
+      const template = UGANDAN_STAPLES_WEEK[idx];
+      if (!template) return;
+      const prev = getDayRecord(ymd);
+      appState.calendarPlan[ymd] = {
+        breakfast: [...template.breakfast],
+        lunch: [...template.lunch],
+        dinner: [...template.dinner],
+        juice: prev.juice
+      };
+    });
+    if (!appState.weekMeta) appState.weekMeta = {};
+    const curMeta = getWeekMeta(ui.weekMonday);
+    if (!curMeta.notes) {
+      appState.weekMeta[ui.weekMonday] = {
+        budgetUgx: curMeta.budgetUgx,
+        notes: 'Soak beans Tue night; cook extra gnut paste/stew to save charcoal & time.'
+      };
+    }
+    await persist();
+    renderPlan();
+    showToast('Loaded Ugandan Staples Week');
+  }
+
+  async function copyLastWeekToCurrent() {
+    const curStart = parseYMD(ui.weekMonday);
+    const prevMonday = toYMD(new Date(curStart.getFullYear(), curStart.getMonth(), curStart.getDate() - 7));
+    const prevWeek = getWeekDates(prevMonday);
+    const curWeek = getWeekDates(ui.weekMonday);
+    let copied = 0;
+    curWeek.forEach(({ ymd }, idx) => {
+      const prevRec = getDayRecord(prevWeek[idx].ymd);
+      if (prevRec.breakfast.length || prevRec.lunch.length || prevRec.dinner.length || prevRec.juice.length) {
+        appState.calendarPlan[ymd] = JSON.parse(JSON.stringify(prevRec));
+        copied += 1;
+      }
+    });
+    if (!copied) {
+      showToast('No meals found in last week to copy');
+      return;
+    }
+    await persist();
+    renderPlan();
+    showToast('Copied last week into this week');
+  }
+
+  function toIcsTimestamp(dateObj, timeHHMM) {
+    const [hh, mm] = (timeHHMM || '08:00').split(':').map((n) => Number(n) || 0);
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    const h = String(hh).padStart(2, '0');
+    const min = String(mm).padStart(2, '0');
+    return `${y}${m}${d}T${h}${min}00`;
+  }
+
+  function escapeIcsText(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+
+  function exportWeekToIcs() {
+    const rem = appState.settings.reminders || {};
+    const week = getWeekDates(ui.weekMonday);
+    const events = [];
+    const slotTimes = [
+      { id: 'breakfast', label: 'Breakfast', time: rem.breakfast || '07:30' },
+      { id: 'lunch', label: 'Lunch', time: rem.lunch || '12:30' },
+      { id: 'dinner', label: 'Supper', time: rem.dinner || '19:00' }
+    ];
+
+    week.forEach(({ date, ymd }) => {
+      const rec = getDayRecord(ymd);
+      slotTimes.forEach((slot) => {
+        const names = (rec[slot.id] || []).map(getMealTitle).filter(Boolean);
+        if (!names.length) return;
+        const startStr = toIcsTimestamp(date, slot.time);
+        const endDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        const [hh, mm] = slot.time.split(':').map(Number);
+        endDate.setHours(hh, mm + 30, 0, 0);
+        const endStr = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, '0')}${String(endDate.getDate()).padStart(2, '0')}T${String(endDate.getHours()).padStart(2, '0')}${String(endDate.getMinutes()).padStart(2, '0')}00`;
+        const summary = `NourishTable ${slot.label}: ${names.join(' + ')}`;
+        events.push([
+          'BEGIN:VEVENT',
+          `UID:nourish-${ymd}-${slot.id}@nourishtable.local`,
+          `DTSTART:${startStr}`,
+          `DTEND:${endStr}`,
+          `SUMMARY:${escapeIcsText(summary)}`,
+          'DESCRIPTION:Open NourishTable to check off your meal.',
+          'BEGIN:VALARM',
+          'TRIGGER:PT0S',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcsText(summary)}`,
+          'END:VALARM',
+          'END:VEVENT'
+        ].join('\r\n'));
+      });
+    });
+
+    // Add Sunday evening weekly planning reminder
+    const sunday = week[6].date;
+    const planStart = toIcsTimestamp(sunday, rem.weeklyPlanTime || '17:00');
+    const [ph, pm] = (rem.weeklyPlanTime || '17:00').split(':').map(Number);
+    const pEnd = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate(), ph, pm + 30, 0);
+    const planEnd = `${pEnd.getFullYear()}${String(pEnd.getMonth() + 1).padStart(2, '0')}${String(pEnd.getDate()).padStart(2, '0')}T${String(pEnd.getHours()).padStart(2, '0')}${String(pEnd.getMinutes()).padStart(2, '0')}00`;
+    events.push([
+      'BEGIN:VEVENT',
+      `UID:nourish-${week[6].ymd}-plan@nourishtable.local`,
+      `DTSTART:${planStart}`,
+      `DTEND:${planEnd}`,
+      'SUMMARY:NourishTable: Plan Next Week Meals & Budget',
+      'DESCRIPTION:Take 2 minutes to set your weekly meal grid and shopping list.',
+      'BEGIN:VALARM',
+      'TRIGGER:PT0S',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Time to plan next week meals & budget in NourishTable!',
+      'END:VALARM',
+      'END:VEVENT'
+    ].join('\r\n'));
+
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//NourishTable//Weekly Meal Planner//EN',
+      ...events,
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nourishtable-week-${ui.weekMonday}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Downloaded calendar reminders (.ics) — open to add to phone');
+  }
+
+  async function triggerBrowserNotification(title, body) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    try {
+      const reg = await navigator.serviceWorker?.ready;
+      if (reg && reg.showNotification) {
+        await reg.showNotification(title, {
+          body,
+          icon: './icons/icon-192.png',
+          badge: './icons/icon-192.png',
+          tag: `nourish-${todayStr}`
+        });
+        return true;
+      }
+      new Notification(title, { body, icon: './icons/icon-192.png' });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function openRemindersModal() {
+    const rem = appState.settings.reminders || {};
+    $('remindersEnabledToggle').checked = Boolean(rem.enabled);
+    $('remBreakfastTime').value = rem.breakfast || '07:30';
+    $('remLunchTime').value = rem.lunch || '12:30';
+    $('remDinnerTime').value = rem.dinner || '19:00';
+    $('remPrepTime').value = rem.prepTime || '20:00';
+    $('remindersModal').classList.remove('hidden');
+  }
+
+  function closeRemindersModal() {
+    $('remindersModal').classList.add('hidden');
+  }
+
+  function startReminderLoop() {
+    if (startReminderLoop._id) clearInterval(startReminderLoop._id);
+    const check = () => {
+      const rem = appState.settings.reminders;
+      if (!rem || !rem.enabled) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const now = new Date();
+      const ymd = toYMD(now);
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const rec = getDayRecord(ymd);
+
+      const checks = [
+        { key: 'breakfast', time: rem.breakfast || '07:30', label: 'Breakfast', entries: rec.breakfast },
+        { key: 'lunch', time: rem.lunch || '12:30', label: 'Lunch', entries: rec.lunch },
+        { key: 'dinner', time: rem.dinner || '19:00', label: 'Supper', entries: rec.dinner }
+      ];
+
+      checks.forEach((c) => {
+        if (hhmm !== c.time) return;
+        const sentKey = `nourish_notified_${ymd}_${c.key}`;
+        if (localStorage.getItem(sentKey)) return;
+        localStorage.setItem(sentKey, '1');
+        const names = c.entries.map(getMealTitle).filter(Boolean);
+        const body = names.length ? `Today's ${c.label}: ${names.join(' + ')}` : `Time for ${c.label} — tap to check your NourishTable plan.`;
+        triggerBrowserNotification(`NourishTable · ${c.label}`, body);
+      });
+
+      if (hhmm === (rem.prepTime || '20:00')) {
+        const sentPrep = `nourish_notified_${ymd}_prep`;
+        if (!localStorage.getItem(sentPrep)) {
+          localStorage.setItem(sentPrep, '1');
+          const notes = getWeekMeta(ui.weekMonday).notes;
+          triggerBrowserNotification('NourishTable · Evening Prep', notes || 'Check tomorrow’s meals and soak or prep ingredients tonight.');
+        }
+      }
+    };
+    check();
+    startReminderLoop._id = setInterval(check, 30000);
   }
 
   // Random Meal Generator
@@ -1609,6 +2014,103 @@
       renderPlan();
     });
 
+    $('planModeDayBtn')?.addEventListener('click', () => {
+      ui.planMode = 'day';
+      renderPlan();
+    });
+
+    $('planModeGridBtn')?.addEventListener('click', () => {
+      ui.planMode = 'grid';
+      renderPlan();
+    });
+
+    $('loadUgandanWeekBtn')?.addEventListener('click', loadUgandanStaplesWeek);
+    $('copyLastWeekBtn')?.addEventListener('click', copyLastWeekToCurrent);
+    $('exportWeekIcsBtn')?.addEventListener('click', exportWeekToIcs);
+    $('modalExportIcsBtn')?.addEventListener('click', exportWeekToIcs);
+
+    $('weekBudgetInput')?.addEventListener('change', async (e) => {
+      if (!appState.weekMeta) appState.weekMeta = {};
+      const cur = getWeekMeta(ui.weekMonday);
+      appState.weekMeta[ui.weekMonday] = { ...cur, budgetUgx: Math.max(0, Number(e.target.value) || 0) };
+      await persist();
+    });
+
+    $('weekNotesInput')?.addEventListener('change', async (e) => {
+      if (!appState.weekMeta) appState.weekMeta = {};
+      const cur = getWeekMeta(ui.weekMonday);
+      appState.weekMeta[ui.weekMonday] = { ...cur, notes: e.target.value.trim() };
+      await persist();
+    });
+
+    $('openRemindersBtn')?.addEventListener('click', openRemindersModal);
+    $('closeRemindersBtn')?.addEventListener('click', closeRemindersModal);
+    $('remindersModal')?.addEventListener('click', (e) => {
+      if (e.target === $('remindersModal')) closeRemindersModal();
+    });
+
+    $('testNotificationBtn')?.addEventListener('click', async () => {
+      if (!('Notification' in window)) {
+        showToast('Browser notifications not supported here — use Sync (.ics) instead');
+        return;
+      }
+      if (Notification.permission === 'default') {
+        await Notification.requestPermission();
+      }
+      if (Notification.permission !== 'granted') {
+        showToast('Notification permission denied — allow in browser settings or use .ics');
+        return;
+      }
+      const ok = await triggerBrowserNotification(
+        'NourishTable · Meal Reminder',
+        'Pop-up reminders are active! Open to check Today’s meals.'
+      );
+      showToast(ok ? 'Test pop-up sent!' : 'Could not show pop-up — try .ics sync');
+    });
+
+    $('saveRemindersBtn')?.addEventListener('click', async () => {
+      const enabled = $('remindersEnabledToggle').checked;
+      if (enabled && 'Notification' in window && Notification.permission === 'default') {
+        await Notification.requestPermission();
+      }
+      appState.settings.reminders = {
+        ...appState.settings.reminders,
+        enabled: enabled && (!('Notification' in window) || Notification.permission === 'granted'),
+        breakfast: $('remBreakfastTime').value || '07:30',
+        lunch: $('remLunchTime').value || '12:30',
+        dinner: $('remDinnerTime').value || '19:00',
+        prepTime: $('remPrepTime').value || '20:00'
+      };
+      await persist();
+      renderTodayHero();
+      startReminderLoop();
+      closeRemindersModal();
+      showToast(appState.settings.reminders.enabled ? 'Meal reminders saved & active' : 'Reminder settings saved');
+    });
+
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest('#quickMealForm');
+      if (!form) return;
+      e.preventDefault();
+      const input = $('quickMealInput');
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      const ymd = form.dataset.quickDate || ui.selectedDate;
+      const slot = form.dataset.quickSlot || 'lunch';
+      const entry = `${CUSTOM_MEAL_PREFIX}${val}`;
+      const rec = getDayRecord(ymd);
+      if (!rec[slot].includes(entry)) {
+        rec[slot] = [...rec[slot], entry];
+        appState.calendarPlan[ymd] = rec;
+        await persist();
+        ui.selectedDate = ymd;
+        ui.weekMonday = toYMD(getMondayOfWeek(parseYMD(ymd)));
+        renderPlan();
+      }
+      closeDayPicker();
+      showToast(`Added "${val}"`);
+    });
+
     $('addDayToGroceriesBtn').addEventListener('click', async () => {
       const dayRec = getDayRecord(ui.selectedDate);
       const allIds = [...dayRec.breakfast, ...dayRec.lunch, ...dayRec.dinner, ...dayRec.juice];
@@ -1724,6 +2226,40 @@
         ui.selectedDate = dateBtn.dataset.selectDate;
         ui.weekMonday = toYMD(getMondayOfWeek(parseYMD(ui.selectedDate)));
         renderPlan();
+        return;
+      }
+
+      const toggleDoneBtn = e.target.closest('[data-toggle-done]');
+      if (toggleDoneBtn) {
+        const slot = toggleDoneBtn.dataset.toggleDone;
+        if (!appState.mealDone) appState.mealDone = {};
+        if (!appState.mealDone[todayStr]) appState.mealDone[todayStr] = {};
+        appState.mealDone[todayStr][slot] = !appState.mealDone[todayStr][slot];
+        await persist();
+        renderTodayHero();
+        return;
+      }
+
+      const pickForDateBtn = e.target.closest('[data-pick-for-date]');
+      if (pickForDateBtn) {
+        const ymd = pickForDateBtn.dataset.pickForDate;
+        const slot = pickForDateBtn.dataset.pickSlot;
+        ui.selectedDate = ymd;
+        openRecipePickerForSlot(slot, ymd);
+        return;
+      }
+
+      const pickerRemBtn = e.target.closest('[data-picker-remove-date]');
+      if (pickerRemBtn) {
+        const ymd = pickerRemBtn.dataset.pickerRemoveDate;
+        const slot = pickerRemBtn.dataset.pickerRemoveSlot;
+        const idx = Number(pickerRemBtn.dataset.pickerRemoveIdx);
+        const rec = getDayRecord(ymd);
+        rec[slot] = rec[slot].filter((_, i) => i !== idx);
+        appState.calendarPlan[ymd] = rec;
+        await persist();
+        renderPlan();
+        openRecipePickerForSlot(slot, ymd);
         return;
       }
 
@@ -2235,6 +2771,10 @@
     bindEvents();
     renderAll();
     registerSw();
+    startReminderLoop();
+    navigator.serviceWorker?.addEventListener('message', (event) => {
+      if (event.data?.type === 'OPEN_PLANNER') setView('plan');
+    });
     const prevSnapshot = JSON.stringify(appState);
     const idbState = await window.NourishDB.loadState();
     if (idbState && JSON.stringify(idbState) !== prevSnapshot) {

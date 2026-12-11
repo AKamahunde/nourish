@@ -7,6 +7,8 @@
   const DEFAULT_STATE = {
     favorites: [],
     calendarPlan: {}, // { 'YYYY-MM-DD': { breakfast: [], lunch: [], dinner: [], juice: [] } }
+    mealDone: {},     // { 'YYYY-MM-DD': { breakfast: true, ... } }
+    weekMeta: {},     // { 'YYYY-MM-DD': { budgetUgx: 0, notes: '' } }
     pantryHave: [],   // ['tomato', 'onion', ...]
     groceryEntries: [], // [{ recipeId, servings }]
     groceryChecked: {}, // { itemKey: true }
@@ -17,7 +19,15 @@
       pocketLedgerUrl: 'https://pocketledger-brd.pages.dev/',
       syncWeekGroceries: true,
       syncFavoritesGroceries: false,
-      hidePantryInGroceries: true
+      hidePantryInGroceries: true,
+      reminders: {
+        enabled: false,
+        breakfast: '07:30',
+        lunch: '12:30',
+        dinner: '19:00',
+        prepTime: '20:00',
+        weeklyPlanTime: '17:00'
+      }
     }
   };
 
@@ -69,12 +79,21 @@
     return {
       favorites: Array.isArray(raw.favorites) ? raw.favorites : base.favorites,
       calendarPlan: raw.calendarPlan && typeof raw.calendarPlan === 'object' ? raw.calendarPlan : {},
+      mealDone: raw.mealDone && typeof raw.mealDone === 'object' ? raw.mealDone : {},
+      weekMeta: raw.weekMeta && typeof raw.weekMeta === 'object' ? raw.weekMeta : {},
       pantryHave: Array.isArray(raw.pantryHave) ? raw.pantryHave : [],
       groceryEntries: Array.isArray(raw.groceryEntries) ? raw.groceryEntries : base.groceryEntries,
       groceryChecked: raw.groceryChecked && typeof raw.groceryChecked === 'object' ? raw.groceryChecked : {},
       customGroceries: Array.isArray(raw.customGroceries) ? raw.customGroceries : [],
       priceOverrides: raw.priceOverrides && typeof raw.priceOverrides === 'object' ? raw.priceOverrides : {},
-      settings: { ...base.settings, ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}) }
+      settings: {
+        ...base.settings,
+        ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}),
+        reminders: {
+          ...base.settings.reminders,
+          ...(raw.settings && raw.settings.reminders && typeof raw.settings.reminders === 'object' ? raw.settings.reminders : {})
+        }
+      }
     };
   }
 

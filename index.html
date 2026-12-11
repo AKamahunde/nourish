@@ -24,7 +24,7 @@
         </div>
         <div>
           <p class="brand-eyebrow">NourishTable</p>
-          <h1 id="viewTitle" class="header-title">Cookbook</h1>
+          <h1 id="viewTitle" class="header-title">Meal Planner</h1>
         </div>
       </div>
 
@@ -38,7 +38,7 @@
 
     <main class="main-content">
       <!-- DISCOVER VIEW -->
-      <section id="view-discover" class="view active" aria-label="Discover recipes">
+      <section id="view-discover" class="view" aria-label="Discover recipes">
         <div class="mode-switch" role="tablist" aria-label="Discover mode">
           <button id="modeBrowseBtn" class="mode-pill active" type="button" data-discover-mode="browse">Browse Cookbook</button>
           <button id="modeKitchenBtn" class="mode-pill" type="button" data-discover-mode="kitchen">
@@ -101,11 +101,27 @@
       </section>
 
       <!-- SAVED & MEAL CALENDAR VIEW -->
-      <section id="view-plan" class="view" aria-label="Meal calendar and saved recipes">
+      <section id="view-plan" class="view active" aria-label="Meal calendar and saved recipes">
+        <article id="todayMealsCard" class="card today-hero-card">
+          <div class="card-head today-head">
+            <div>
+              <p class="eyebrow-muted">Today's Menu</p>
+              <h2 id="todayHeroTitle" class="card-title">Today</h2>
+            </div>
+            <div class="day-bar-actions">
+              <button id="openRemindersBtn" class="pill-btn" type="button" title="Meal pop-up reminders">
+                <span id="reminderStatusDot" class="status-dot"></span>
+                Reminders
+              </button>
+            </div>
+          </div>
+          <div id="todayMealsList" class="today-meals-list"></div>
+        </article>
+
         <article class="card">
           <div class="cal-header">
             <div>
-              <h2 class="card-title">Meal Calendar</h2>
+              <h2 class="card-title">Weekly Meal Planner</h2>
               <p id="calRangeLabel" class="card-sub"></p>
             </div>
             <div class="cal-nav-btns">
@@ -116,21 +132,49 @@
             </div>
           </div>
 
-          <div id="monthCalendarBox" class="month-cal hidden"></div>
-          <div id="weekStrip" class="week-strip"></div>
+          <div class="mode-switch plan-mode-switch" role="tablist" aria-label="Planner view mode">
+            <button id="planModeDayBtn" class="mode-pill active" type="button" data-plan-mode="day">Day View</button>
+            <button id="planModeGridBtn" class="mode-pill" type="button" data-plan-mode="grid">1-Page Week Grid</button>
+          </div>
 
-          <div class="selected-day-bar">
-            <h3 id="selectedDayTitle" class="selected-day-title"></h3>
-            <div class="day-bar-actions">
-              <button id="autoFillDayBtn" class="ghost-btn compact-btn" type="button">Auto-Fill Day</button>
-              <button id="addDayToGroceriesBtn" class="ghost-btn compact-btn" type="button">Day &rarr; Market</button>
+          <div id="planDayContainer">
+            <div id="monthCalendarBox" class="month-cal hidden"></div>
+            <div id="weekStrip" class="week-strip"></div>
+
+            <div class="selected-day-bar">
+              <h3 id="selectedDayTitle" class="selected-day-title"></h3>
+              <div class="day-bar-actions">
+                <button id="autoFillDayBtn" class="ghost-btn compact-btn" type="button">Auto-Fill Day</button>
+                <button id="addDayToGroceriesBtn" class="ghost-btn compact-btn" type="button">Day &rarr; Market</button>
+              </div>
+            </div>
+
+            <div id="daySlotsContainer" class="meal-slots-stack"></div>
+          </div>
+
+          <div id="planWeekGridContainer" class="hidden">
+            <div class="week-grid-toolbar">
+              <div class="week-budget-field">
+                <label for="weekBudgetInput" class="muted-label">Week Budget (UGX)</label>
+                <input id="weekBudgetInput" class="text-input compact-input" type="number" min="0" step="1000" placeholder="e.g. 80000" />
+              </div>
+              <div class="day-bar-actions">
+                <button id="loadUgandanWeekBtn" class="ghost-btn compact-btn" type="button">Load Staples Week</button>
+                <button id="copyLastWeekBtn" class="ghost-btn compact-btn" type="button">Copy Last Week</button>
+              </div>
+            </div>
+
+            <div id="weekGridTable" class="week-grid-table"></div>
+
+            <div class="week-notes-box">
+              <label for="weekNotesInput" class="muted-label">Notes / Prep (soaking beans, charcoal, leftovers)</label>
+              <textarea id="weekNotesInput" class="text-input week-notes-textarea" rows="2" placeholder="e.g. Boil extra beans Tuesday for Thursday; soak gnut paste..."></textarea>
             </div>
           </div>
 
-          <div id="daySlotsContainer" class="meal-slots-stack"></div>
-
           <div class="card-actions-row">
             <button id="buildGroceriesFromWeekBtn" class="primary-btn" type="button">Build Week's Market List</button>
+            <button id="exportWeekIcsBtn" class="secondary-btn" type="button">Sync Reminders (.ics)</button>
             <button id="clearWeekPlanBtn" class="ghost-btn" type="button">Clear Week</button>
           </div>
         </article>
@@ -348,13 +392,13 @@
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Primary navigation">
-      <button class="nav-btn active" data-view="discover" type="button">
-        <span class="nav-icon" data-icon="discover"></span>
-        <span>Discover</span>
-      </button>
-      <button class="nav-btn" data-view="plan" type="button">
+      <button class="nav-btn active" data-view="plan" type="button">
         <span class="nav-icon" data-icon="plan"></span>
         <span>Planner</span>
+      </button>
+      <button class="nav-btn" data-view="discover" type="button">
+        <span class="nav-icon" data-icon="discover"></span>
+        <span>Cookbook</span>
       </button>
       <button class="nav-btn" data-view="groceries" type="button">
         <span class="nav-icon" data-icon="groceries"></span>
@@ -457,6 +501,54 @@
         <button id="spinAgainBtn" class="secondary-btn" type="button"></button>
         <button id="randomOpenRecipeBtn" class="primary-btn" type="button">View Recipe</button>
         <button id="randomAddTodayBtn" class="ghost-btn" type="button">Add Today</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REMINDERS & NOTIFICATIONS MODAL -->
+  <div id="remindersModal" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="remindersModalTitle">
+    <div class="dialog-card">
+      <div class="card-head">
+        <div>
+          <h3 id="remindersModalTitle" class="card-title">Meal Pop-Up Reminders</h3>
+          <p class="card-sub">Never forget to check your meals or prep ahead.</p>
+        </div>
+        <button id="closeRemindersBtn" class="icon-close-btn" type="button" aria-label="Close"></button>
+      </div>
+
+      <label class="pantry-toggle-row" style="margin-bottom:10px;">
+        <input id="remindersEnabledToggle" type="checkbox" />
+        <span>Enable in-app &amp; browser pop-up notifications</span>
+      </label>
+
+      <div class="reminders-time-grid">
+        <label class="reminder-time-field">
+          <span>Breakfast</span>
+          <input id="remBreakfastTime" class="text-input" type="time" value="07:30" />
+        </label>
+        <label class="reminder-time-field">
+          <span>Lunch</span>
+          <input id="remLunchTime" class="text-input" type="time" value="12:30" />
+        </label>
+        <label class="reminder-time-field">
+          <span>Supper</span>
+          <input id="remDinnerTime" class="text-input" type="time" value="19:00" />
+        </label>
+        <label class="reminder-time-field">
+          <span>Evening Prep</span>
+          <input id="remPrepTime" class="text-input" type="time" value="20:00" />
+        </label>
+      </div>
+
+      <div class="reminders-note-box">
+        <strong>Using on iPhone / want alerts when closed?</strong>
+        <p class="card-sub" style="margin:4px 0 8px;">Export this week's meals to your phone's Calendar app so iOS/Android pops up native alerts at mealtime even when NourishTable is closed.</p>
+        <button id="modalExportIcsBtn" class="primary-btn" type="button" style="width:100%;">Add This Week to Phone Calendar (.ics)</button>
+      </div>
+
+      <div class="card-actions-row" style="margin-top:12px;">
+        <button id="testNotificationBtn" class="secondary-btn" type="button">Test Pop-Up</button>
+        <button id="saveRemindersBtn" class="primary-btn" type="button">Save</button>
       </div>
     </div>
   </div>
